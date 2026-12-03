@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1",
+    "course": "Junior tech Batch",
+    "date": "July 01, 2026",
+    "time": "08:05 AM - 10:00 AM",
+    "type": "Morning Batch",
+    "seats": "Seats full"
+  },
+  {
+    "id": "2",
+    "course": "Vision Elite",
+    "date": "July 01, 2026",
+    "time": "10:05 AM - 12:00 PM",
+    "type": "Morning Batch",
+    "seats": "Only 3 seats left"
+  },
+  {
+    "id": "3",
+    "course": "Vision Elite pro",
+    "date": "July 02, 2026",
+    "time": "12:05 PM - 02:00 PM",
+    "type": "Afternoon Batch",
+    "seats": "Only 4 seats left"
+  },
+  {
+    "id": "4",
+    "course": "Junior Coding Batch",
+    "date": "July 02, 2026",
+    "time": "02:05 PM - 04:00 PM",
+    "type": "Evening Batch",
+    "seats": "Only 4 seats left"
+  }
+]

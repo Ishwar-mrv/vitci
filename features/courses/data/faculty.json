@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "name": "Ishwar Singh",
+    "initials": "IS",
+    "role": "Senior Instructor",
+    "bio": "Skilled in modern web technologies including HTML, CSS, JavaScript, and backend basics. Focused on practical coding and real-world projects.",
+    "tags": [],
+    "instagram": "#",
+    "color": "blue",
+    "image": "https://res.cloudinary.com/ddiooxxks/image/upload/f_auto,q_auto/v1777769651/ishwar_cdiam4.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Miss Geeta",
+    "initials": "MG",
+    "role": "Programming Instructor",
+    "bio": "Specialized in C, C++ and Python with focus on practical learning and student-friendly teaching.",
+    "tags": [],
+    "instagram": "#",
+    "color": "pink",
+    "image": ""
+  }
+]
