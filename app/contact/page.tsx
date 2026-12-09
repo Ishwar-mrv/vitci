@@ -2,20 +2,21 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import ContactFormClientWrapper from "@/features/contact/components/ContactFormClientWrapper";
 import InteractiveMap from "@/components/InteractiveMap";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Vision IT Computer Institute, Shubham Gift Gallery, 2nd Floor, Kadampara Chowk, Pratappur, Surajpur (C.G.). Call 8103170595 or 9301221630. Open Mon-Sat, 8 AM to 6 PM.",
+    "Contact Vision IT Computer Institute, Shubham Gift Gallery, 2nd Floor, Kadampara Chowk, Pratappur, Surajpur (C.G.). Call 8103170595 or 9301221630.",
   alternates: {
     canonical: "/contact",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Contact Us",
     description:
-      "Contact Vision IT Computer Institute, Shubham Gift Gallery, 2nd Floor, Kadampara Chowk, Pratappur. Call 8103170595 or 9301221630.",
-    url: "/contact",
-  },
+      "Contact Vision IT Computer Institute, Shubham Gift Gallery, 2nd Floor, Kadampara Chowk, Pratappur, Surajpur (C.G.). Call 8103170595 or 9301221630.",
+    url: `${SITE_URL}/contact`,
+  }),
 };
 
 const WHATSAPP_NUMBER = "918103170595";
@@ -58,8 +59,17 @@ function InfoCard({
 }
 
 export default function ContactPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
+
   return (
     <main className="flex-col w-full bg-slate-50 min-h-screen pb-16 md:pb-24 overflow-x-hidden font-normal text-slate-950">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       {/* Hero Section */}
       <section className="relative bg-white text-slate-950 rounded-b-3xl overflow-hidden pt-20 md:pt-24 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 shadow-sm">

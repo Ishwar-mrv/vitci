@@ -1,24 +1,18 @@
 "use client";
 
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { getLearnAppUrl } from "@/lib/app-url";
 
 export default function Header() {
   const pathname = usePathname();
-  const [learnUrl, setLearnUrl] = useState<string>(() => getLearnAppUrl());
 
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
-
-  useEffect(() => {
-    setLearnUrl(getLearnAppUrl());
-  }, []);
 
   const handleClose = () => setIsOpen(false);
 
@@ -70,7 +64,7 @@ export default function Header() {
         <div className="flex justify-between h-20 items-center">
 
           {/* 🔵 Logo */}
-          <Link
+          <SmartLink
             href="/"
             className="flex items-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
@@ -90,7 +84,7 @@ export default function Header() {
                 Computer Institute
               </span>
             </div>
-          </Link>
+          </SmartLink>
 
           {/* 💻 Desktop Menu */}
           <div className="hidden md:flex items-center gap-5 lg:gap-8">
@@ -102,28 +96,28 @@ export default function Header() {
               <NavLink href="/blog">Blog</NavLink>
               <NavLink href="/contact">Contact</NavLink>
               <NavLink href="/verify">Verify</NavLink>
-              <NavLink href={learnUrl} target="_blank" rel="noopener noreferrer">Student Login</NavLink>
+              <NavLink href="/learn">Vision Learn</NavLink>
             </div>
 
             {/* 👤 Apply Now Button */}
             <div className="pl-4 border-l border-slate-300">
-              <Link
+              <SmartLink
                 href="/inquiry"
                 className="hidden md:inline-flex items-center justify-center h-10 px-6 rounded-full text-sm font-normal text-white bg-blue-600 shadow-sm hover:bg-blue-500 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap"
               >
                 Apply Now
-              </Link>
+              </SmartLink>
             </div>
           </div>
 
           {/* 📱 Mobile Right */}
           <div className="md:hidden flex items-center gap-3">
-            <Link
+            <SmartLink
               href="/inquiry"
               className="inline-flex items-center justify-center h-9 px-4 rounded-full text-xs font-normal text-white bg-blue-600 shadow-sm hover:bg-blue-500 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap"
             >
               Apply Now
-            </Link>
+            </SmartLink>
 
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -156,7 +150,7 @@ export default function Header() {
             <MobileLink href="/contact" onClick={handleClose}>Contact</MobileLink>
             <MobileLink href="/verify" onClick={handleClose}>Verify</MobileLink>
             <div className="my-2 border-t border-slate-200"></div>
-            <MobileLink href={learnUrl} onClick={handleClose} target="_blank" rel="noopener noreferrer">Student Login</MobileLink>
+            <MobileLink href="/learn" onClick={handleClose}>Vision Learn</MobileLink>
           </div>
         </div>
       )}
@@ -174,7 +168,7 @@ interface NavLinkProps {
 
 function NavLink({ href, children, target, rel }: NavLinkProps) {
   return (
-    <Link
+    <SmartLink
       href={href}
       target={target}
       rel={rel}
@@ -183,7 +177,7 @@ function NavLink({ href, children, target, rel }: NavLinkProps) {
       {children}
       {/* Animated Underline */}
       <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 rounded-full bg-blue-600 transition-all duration-300 ease-out group-hover:w-full" />
-    </Link>
+    </SmartLink>
   );
 }
 
@@ -194,7 +188,7 @@ interface MobileLinkProps extends NavLinkProps {
 
 function MobileLink({ href, children, onClick, target, rel }: MobileLinkProps) {
   return (
-    <Link
+    <SmartLink
       href={href}
       onClick={onClick}
       target={target}
@@ -202,6 +196,6 @@ function MobileLink({ href, children, onClick, target, rel }: MobileLinkProps) {
       className="block w-full px-4 py-3 rounded-xl text-base font-normal text-slate-950 hover:bg-slate-50 hover:text-blue-700 transition-all duration-200"
     >
       {children}
-    </Link>
+    </SmartLink>
   );
 }

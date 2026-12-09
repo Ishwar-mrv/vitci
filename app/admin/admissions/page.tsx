@@ -4,8 +4,9 @@ import { AdminAdmissionsClient } from "@/features/admin/components/AdminAdmissio
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Admissions Panel | Vision IT Computer Institute",
+  title: "Admin Admissions Panel",
   description: "Review and approve/reject course admissions.",
+  robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";

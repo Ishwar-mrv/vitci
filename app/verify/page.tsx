@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import VerificationPortal from "@/features/verification/components/VerificationPortal";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Student Certificate Verification",
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/verify",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Student Certificate Verification",
     description:
       "Verify student certificate records using Certificate ID and Date of Birth for Vision IT branch students.",
-    url: "/verify",
-  },
+    url: `${SITE_URL}/verify`,
+  }),
 };
 
 export const revalidate = 0;
@@ -26,8 +27,17 @@ export default async function VerifyPage({
   const params = await searchParams;
   const initialQuery = params.id || "";
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Verify Certificate", path: "/verify" },
+  ]);
+
   return (
     <main className="w-full bg-[#f8fafc] min-h-screen py-12 px-4 sm:px-6 lg:px-8 font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
         <div className="text-center mb-10 pt-16 sm:pt-20">

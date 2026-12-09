@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CourseCard from "@/components/CourseCard";
 import { CheckCircle2, PhoneCall, HelpCircle } from "lucide-react";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Computer Courses in Pratappur: BCC, DCA, ADCA, MDCA, PGDCA, Tally & School Tuition",
+  title: "Computer Courses in Pratappur (BCC, DCA, ADCA, PGDCA)",
   description: "Explore 7 computer courses at Vision IT Pratappur: BCC (3 months), DCA, ADCA (12 months), MDCA (18 months), PGDCA (12 months), Tally Prime with GST, and School Tuition (Class 6-11). Offline classes, 70% practical.",
   alternates: {
     canonical: "/courses",
   },
-  openGraph: {
-    title: "Computer Courses in Pratappur: BCC, DCA, ADCA, MDCA, PGDCA, Tally & School Tuition",
+  ...buildSocialMetadata({
+    title: "Computer Courses in Pratappur (BCC, DCA, ADCA, PGDCA)",
     description: "Explore 7 computer courses at Vision IT Pratappur: BCC (3 months), DCA, ADCA (12 months), MDCA (18 months), PGDCA (12 months), Tally Prime with GST, and School Tuition (Class 6-11). Offline classes, 70% practical.",
-    url: "https://www.visionitinstitute.com/courses",
-    type: "website",
-  },
+    url: `${SITE_URL}/courses`,
+  }),
 };
 
 export default function CoursesPage() {
@@ -105,8 +105,33 @@ export default function CoursesPage() {
     },
   ];
 
+  const coursesListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Computer Courses at Vision IT Computer Institute, Pratappur",
+    itemListElement: courses.map((course, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: course.title,
+      url: `${SITE_URL}${course.detailsHref}`,
+    })),
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+  ]);
+
   return (
     <main className="w-full bg-[#f8fafd] min-h-screen pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(coursesListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Header Banner */}
       <section className="bg-white border-b border-slate-200/80 pt-28 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center">
@@ -114,7 +139,7 @@ export default function CoursesPage() {
             Computer Courses in Pratappur
           </h1>
           <p className="text-slate-950 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
-            Vision IT offers 6 practical, offline computer courses with hands-on lab training: BCC, DCA, ADCA, PGDCA, Tally Prime with GST, and School Computer Tuition. Every program is taught offline with direct practice in our computer lab.
+            Vision IT offers 7 practical, offline computer courses with hands-on lab training: BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition. Every program is taught offline with direct practice in our computer lab.
           </p>
         </div>
       </section>
@@ -138,7 +163,7 @@ export default function CoursesPage() {
         </div>
 
         {/* Guidance Box: Which Course Should You Choose? */}
-        <div className="mt-12 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm max-w-4xl mx-auto">
+        <div className="cv-auto mt-12 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm max-w-4xl mx-auto">
           <div className="flex items-start gap-4">
             <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
               <HelpCircle className="w-5 h-5" />

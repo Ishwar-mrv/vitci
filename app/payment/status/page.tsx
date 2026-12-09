@@ -5,8 +5,9 @@ import { Metadata } from "next";
 import { StatusClient } from "./StatusClient";
 
 export const metadata: Metadata = {
-  title: "Payment Status | Vision IT Computer Institute",
+  title: "Payment Status",
   description: "Check the status of your course fee payment.",
+  robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";

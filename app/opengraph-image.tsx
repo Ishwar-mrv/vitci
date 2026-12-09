@@ -122,7 +122,7 @@ export default async function Image() {
             letterSpacing: "0.05em",
           }}
         >
-          BCC • DCA • ADCA • PGDCA • TALLY
+          BCC • DCA • ADCA • MDCA • PGDCA • TALLY
         </div>
 
         {/* Bottom Subtext */}

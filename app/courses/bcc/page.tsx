@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CourseDetailsView, { CourseData } from "@/components/CourseDetailsView";
+import { buildBreadcrumbJsonLd, buildCourseJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "BCC Course in Pratappur | Basic Computer Course",
@@ -7,11 +8,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/courses/bcc",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "BCC Course in Pratappur | Basic Computer Course",
     description: "Basic Computer Course (BCC) in Pratappur: 3 months, offline, 70% practical. Typing, Windows, MS Office, internet. Fee Rs 2,999.",
-    url: "/courses/bcc",
-  },
+    url: `${SITE_URL}/courses/bcc`,
+    imageUrl: "/courses/bcc/opengraph-image",
+    imageAlt: "Basic Computer Course (BCC) at Vision IT Pratappur",
+  }),
 };
 
 const bccData: CourseData = {
@@ -99,38 +102,29 @@ const bccData: CourseData = {
 };
 
 export default function BccCoursePage() {
-  const courseJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "Basic Computer Course (BCC)",
-    "description": "3-month foundational computer certificate course covering Computer Fundamentals, Windows OS, Hindi & English Typing, MS Office, and Internet.",
-    "url": "https://www.visionitinstitute.com/courses/bcc",
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": "Vision IT Computer Institute",
-      "url": "https://www.visionitinstitute.com",
-    },
-    "timeRequired": "P3M",
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "Offline",
-      "courseWorkload": "P3M",
-      "inLanguage": "hi",
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "2999",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "category": "Paid",
-    },
-  };
+  const courseJsonLd = buildCourseJsonLd({
+    name: "Basic Computer Course (BCC)",
+    description: "3-month foundational computer certificate course covering Computer Fundamentals, Windows OS, Hindi & English Typing, MS Office, and Internet.",
+    slug: "bcc",
+    durationIso: "P3M",
+    price: "2999",
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+    { name: "BCC", path: "/courses/bcc" },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <CourseDetailsView course={bccData} />
     </>

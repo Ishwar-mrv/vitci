@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/terms",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Terms of Service",
     description:
       "Terms and conditions for students and users of Vision IT Computer Institute services and courses.",
-    url: "/terms",
-  },
+    url: `${SITE_URL}/terms`,
+  }),
 };
 
 export default function TermsPage() {

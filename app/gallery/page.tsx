@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { unstable_cache } from "next/cache";
 import GalleryGridClientWrapper from "@/features/gallery/components/GalleryGridClientWrapper";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Photo Gallery & Institute Life",
@@ -10,11 +11,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/gallery",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Photo Gallery & Institute Life",
     description: "Explore photos of classroom sessions, computer lab practicals, celebrations, and student activities at Vision IT Computer Institute, Pratappur.",
-    url: "/gallery",
-  },
+    url: `${SITE_URL}/gallery`,
+  }),
 };
 
 export const revalidate = 3600;
@@ -38,9 +39,17 @@ const getGalleryImages = unstable_cache(
 
 export default async function GalleryPage() {
   const images = await getGalleryImages();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Gallery", path: "/gallery" },
+  ]);
 
   return (
     <main className="flex-col w-full bg-slate-50 pb-16 md:pb-24 min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Enhanced Hero Section */}
       <section className="relative bg-white pt-20 md:pt-24 pb-12 border-b border-slate-200/80 overflow-hidden">
         {/* Soft Background Gradients */}

@@ -151,6 +151,8 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
                 alt={img.title}
                 width={600}
                 height={800} // Set a higher relative height for Next.js to determine aspect ratio correctly in Masonry
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               />

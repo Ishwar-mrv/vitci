@@ -4,8 +4,9 @@ import { CheckoutClient } from "@/features/admissions/components/CheckoutClient"
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Secure Checkout | Vision IT Computer Institute",
+  title: "Secure Checkout",
   description: "Complete your admission payment securely using SMEPay.",
+  robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";

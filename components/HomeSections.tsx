@@ -53,7 +53,7 @@ export function FAQSection() {
   ];
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-4xl">
+    <section className="cv-auto container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-4xl">
       <div className="text-center mb-14">
         <h2 className="text-xl md:text-2xl font-normal text-slate-950 mb-3 tracking-tight">Frequently Asked Questions</h2>
         <p className="text-slate-950 font-normal text-sm md:text-base max-w-2xl mx-auto">
@@ -82,7 +82,7 @@ export function FAQSection() {
 
 export function SocialSection() {
   return (
-    <section className="relative py-24 overflow-hidden z-10 border-y border-slate-200 bg-slate-50/50">
+    <section className="cv-auto relative py-24 overflow-hidden z-10 border-y border-slate-200 bg-slate-50/50">
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-pink-400/10 rounded-full blur-[100px] pointer-events-none"></div>
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none"></div>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-64 bg-indigo-400/5 blur-[120px] pointer-events-none"></div>
@@ -115,6 +115,8 @@ export function SocialSection() {
                 src={post.image}
                 alt={post.title}
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />

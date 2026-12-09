@@ -160,3 +160,9 @@
   }
 }
 
+/* ⚡ Render and paint off-screen sections only when near the visible viewport */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+

@@ -8,8 +8,9 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { BlogActions } from "@/features/blog/components/BlogActions";
 import { getBlogLikes } from "@/features/blog/actions/blog";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, ORGANIZATION_ID, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const revalidate = 0;
+export const revalidate = 3600;
 
 async function getBlogBySlug(slug: string) {
   const blogsFilePath = path.join(process.cwd(), "features", "blog", "data", "blogs.json");
@@ -36,7 +37,7 @@ export async function generateMetadata(
   }
 
   // Generate absolute URL for the image (required by WhatsApp/Facebook scrapers)
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.visionitinstitute.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || SITE_URL;
   const absoluteImageUrl = blog.image_url
     ? (blog.image_url.startsWith("http") ? blog.image_url : `${siteUrl}${blog.image_url}`)
     : `${siteUrl}/opengraph-image`;
@@ -47,26 +48,14 @@ export async function generateMetadata(
     alternates: {
       canonical: `/blog/${slug}`,
     },
-    openGraph: {
+    ...buildSocialMetadata({
       title: blog.title,
       description: blog.excerpt || `Read ${blog.title}`,
+      url: `${siteUrl}/blog/${slug}`,
+      imageUrl: absoluteImageUrl,
+      imageAlt: blog.title,
       type: "article",
-      url: `/blog/${slug}`,
-      images: [
-        {
-          url: absoluteImageUrl,
-          width: 1200,
-          height: 630,
-          alt: blog.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: blog.title,
-      description: blog.excerpt || `Read ${blog.title}`,
-      images: [absoluteImageUrl],
-    },
+    }),
   };
 }
 
@@ -103,8 +92,49 @@ export default async function BlogPostPage(
     console.error("Error loading related blogs:", e);
   }
 
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blog.title,
+    description: blog.excerpt || `Read ${blog.title}`,
+    url: `${SITE_URL}/blog/${slug}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${slug}`,
+    },
+    image: blog.image_url
+      ? (blog.image_url.startsWith("http") ? blog.image_url : `${SITE_URL}${blog.image_url}`)
+      : `${SITE_URL}/opengraph-image`,
+    datePublished: blog.published_at || blog.created_at,
+    author: {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: blog.author || SITE_NAME,
+    },
+    publisher: {
+      "@type": "EducationalOrganization",
+      "@id": ORGANIZATION_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: blog.title, path: `/blog/${slug}` },
+  ]);
+
   return (
     <main className="w-full bg-slate-50 min-h-screen pb-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Premium Hero Section (Clean Light Theme) */}
       <section className="relative overflow-hidden bg-white border-b border-slate-200 py-20 lg:py-24">
         {/* Subtle Background Elements */}

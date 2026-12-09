@@ -1,5 +1,7 @@
 "use client";
 
+import { LazySection } from "@/components/ui/LazySection";
+
 export default function InteractiveMap() {
   const mapQuery = "Vision IT Computer Institute Pratappur";
   const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
@@ -7,17 +9,19 @@ export default function InteractiveMap() {
 
   return (
     <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 h-[300px] sm:h-[350px] md:h-[420px] bg-slate-100">
-      <iframe
-        src={embedUrl}
-        width="100%"
-        height="100%"
-        style={{ border: 0 }}
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        title="Vision IT Computer Institute Location"
-        className="w-full h-full object-cover"
-      />
+      <LazySection minHeight="100%" className="h-full rounded-none">
+        <iframe
+          src={embedUrl}
+          width="100%"
+          height="100%"
+          style={{ border: 0 }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title="Vision IT Computer Institute Location"
+          className="w-full h-full object-cover"
+        />
+      </LazySection>
 
       {/* Floating Action: Open in Google Maps */}
       <div className="absolute bottom-4 right-4 z-20">

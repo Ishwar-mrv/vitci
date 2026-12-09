@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import AdmissionFormClientWrapper from "@/features/admissions/components/AdmissionFormClientWrapper";
 import { Suspense } from "react";
 import BackButton from "@/components/BackButton";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Apply for Course Admission",
@@ -11,11 +12,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/inquiry",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Apply for Course Admission",
     description: "Apply for BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition at Vision IT Computer Institute, Pratappur.",
-    url: "/inquiry",
-  },
+    url: `${SITE_URL}/inquiry`,
+  }),
 };
 
 export const revalidate = 0;
@@ -54,8 +55,17 @@ export default async function AdmissionsPage({
     .select("id, title")
     .neq("is_published", false);
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Apply Now", path: "/inquiry" },
+  ]);
+
   return (
     <main className="w-full bg-[#f8fafc] min-h-screen py-16 px-4 flex flex-col justify-center items-center font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Back Button */}
       <div className="w-full max-w-2xl mb-4 px-2">
         <BackButton />

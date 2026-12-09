@@ -4,8 +4,9 @@ import { GatewayClient } from "@/features/admissions/components/GatewayClient";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SMEPay UPI Gateway Simulator",
+  title: "SMEPay UPI Gateway",
   description: "Securely pay your Vision IT course fee.",
+  robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";

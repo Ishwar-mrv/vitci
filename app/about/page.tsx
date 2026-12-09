@@ -1,12 +1,17 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
+import { SmartLink } from "@/components/ui/SmartLink";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 import {
   Users,
   Laptop,
+  Wifi,
+  ClipboardCheck,
   ShieldCheck,
   HelpCircle,
   PhoneCall,
+  Globe,
+  Target,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -16,13 +21,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/about",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "About Vision IT Computer Institute, Pratappur",
     description:
       "Vision IT is a computer institute in Pratappur, Surajpur (C.G.), running since 2026 as a franchise branch of Drishti Computer Education.",
-    url: "https://www.visionitinstitute.com/about",
-    type: "website",
-  },
+    url: `${SITE_URL}/about`,
+  }),
 };
 
 export const revalidate = 3600;
@@ -62,6 +66,16 @@ export default function AboutPage() {
       desc: "Comfortable classroom environment with step-by-step concepts explained simply in Hindi.",
       icon: Users,
     },
+    {
+      title: "Wi-Fi & Internet Access",
+      desc: "Wi-Fi and internet connectivity in the lab for online practice, research, and accessing Vision Learn study materials.",
+      icon: Wifi,
+    },
+    {
+      title: "Online & Offline Exams",
+      desc: "Assessments and course exams conducted in both online and offline modes to track student progress and prepare for certification.",
+      icon: ClipboardCheck,
+    },
   ];
 
   const faqs = [
@@ -87,8 +101,48 @@ export default function AboutPage() {
     },
   ];
 
+  const aboutPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: `${SITE_URL}/about`,
+    name: "About Vision IT Computer Institute, Pratappur",
+    mainEntity: {
+      "@id": ORGANIZATION_ID,
+    },
+  };
+
+  const faqPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: a,
+      },
+    })),
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
+
   return (
     <main className="w-full bg-[#f8fafd] min-h-screen text-slate-950 pb-24 font-normal">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* 1. Hero Section */}
       <section className="bg-white border-b border-slate-200/80 pt-28 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center space-y-4">
@@ -129,8 +183,41 @@ export default function AboutPage() {
           </p>
         </section>
 
+        {/* 4. Our Vision & Goal */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                <Globe className="w-5 h-5" />
+              </div>
+              <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Our Vision</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-normal text-slate-950 tracking-tight">
+              Global-Standard Digital Education for Every Student
+            </h2>
+            <p className="text-slate-950 text-sm sm:text-base leading-relaxed font-normal">
+              To bring global-standard computer education, modern digital workflows, and future-ready technology skills to Pratappur and nearby communities—empowering local students to meet international digital standards and compete confidently anywhere in the world.
+            </p>
+          </div>
+
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                <Target className="w-5 h-5" />
+              </div>
+              <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Our Goal</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-normal text-slate-950 tracking-tight">
+              Practical Mastery & Career Readiness
+            </h2>
+            <p className="text-slate-950 text-sm sm:text-base leading-relaxed font-normal">
+              To build real-world computer proficiency through 70% practical lab training, clear Hindi-medium instruction, digital learning via Vision Learn, and structured online and offline assessments—helping every learner grow with confidence, resume readiness, and strong foundational skills.
+            </p>
+          </div>
+        </section>
+
         {/* 4. How We Teach */}
-        <section className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+        <section className="cv-auto bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
           <div className="space-y-1">
             <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Our Approach</span>
             <h2 className="text-2xl sm:text-3xl font-normal text-slate-950 tracking-tight">
@@ -152,13 +239,15 @@ export default function AboutPage() {
         </section>
 
         {/* 5. Director Profile */}
-        <section className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
+        <section className="cv-auto bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
             <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-slate-200 shadow-sm shrink-0 bg-slate-100">
               <Image
                 src="https://res.cloudinary.com/ddiooxxks/image/upload/v1777769651/ishwar_cdiam4.jpg"
                 alt="Ishwar Singh, Director"
                 fill
+                loading="lazy"
+                decoding="async"
                 className="object-cover"
               />
             </div>
@@ -174,7 +263,7 @@ export default function AboutPage() {
         </section>
 
         {/* 6. Facilities */}
-        <section className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+        <section className="cv-auto bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
           <div className="space-y-1">
             <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Infrastructure</span>
             <h2 className="text-2xl sm:text-3xl font-normal text-slate-950 tracking-tight">
@@ -216,7 +305,7 @@ export default function AboutPage() {
         </div>
 
         {/* 8. Frequently Asked Questions */}
-        <section className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+        <section className="cv-auto bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
               <HelpCircle className="w-5 h-5" />
@@ -254,18 +343,18 @@ export default function AboutPage() {
         {/* 9. Call to Action */}
         <div className="text-center space-y-4 pt-4">
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
+            <SmartLink
               href="/courses"
               className="px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-normal text-sm rounded-full shadow-sm transition-all"
             >
               Explore Courses
-            </Link>
-            <Link
+            </SmartLink>
+            <SmartLink
               href="/contact"
               className="px-8 py-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-950 font-normal text-sm rounded-full transition-all"
             >
               Contact Institute
-            </Link>
+            </SmartLink>
           </div>
         </div>
       </div>

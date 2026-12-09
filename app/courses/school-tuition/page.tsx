@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CourseDetailsView, { CourseData } from "@/components/CourseDetailsView";
+import { buildBreadcrumbJsonLd, buildCourseJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "School Computer Tuition in Pratappur (Class 6th–11th)",
@@ -7,11 +8,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/courses/school-tuition",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "School Computer Tuition in Pratappur (Class 6th–11th)",
     description: "Computer tuition classes for school students (Class 6th to 11th) in Pratappur. School curriculum, practical lab, typing, MS Office, digital safety. Fee Rs 599/month.",
-    url: "/courses/school-tuition",
-  },
+    url: `${SITE_URL}/courses/school-tuition`,
+    imageUrl: "/courses/school-tuition/opengraph-image",
+    imageAlt: "School Computer Tuition (Class 6th - 11th) at Vision IT Pratappur",
+  }),
 };
 
 const schoolTuitionData: CourseData = {
@@ -91,38 +94,29 @@ const schoolTuitionData: CourseData = {
 };
 
 export default function SchoolTuitionPage() {
-  const courseJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "School Students Computer Tuition (Class 6th – 11th)",
-    "description": "Monthly offline computer tuition for school students covering school curriculum, practical lab, typing, MS Office, and basic programming logic.",
-    "url": "https://www.visionitinstitute.com/courses/school-tuition",
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": "Vision IT Computer Institute",
-      "url": "https://www.visionitinstitute.com",
-    },
-    "timeRequired": "P1M",
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "Offline",
-      "courseWorkload": "P1M",
-      "inLanguage": "hi",
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "599",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "category": "Paid",
-    },
-  };
+  const courseJsonLd = buildCourseJsonLd({
+    name: "School Students Computer Tuition (Class 6th – 11th)",
+    description: "Monthly offline computer tuition for school students covering school curriculum, practical lab, typing, MS Office, and basic programming logic.",
+    slug: "school-tuition",
+    durationIso: "P1M",
+    price: "599",
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+    { name: "School Computer Tuition", path: "/courses/school-tuition" },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <CourseDetailsView course={schoolTuitionData} />
     </>

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
+import { LazySection } from "@/components/ui/LazySection";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import CourseCard from "@/components/CourseCard";
 import OfferSlider from "@/components/OfferSlider";
 import fs from "fs";
 import path from "path";
+import { buildSocialMetadata, ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 
 const GoogleReviews = dynamic(() => import("@/features/reviews/components/GoogleReviews"), { ssr: true });
 const FAQSection = dynamic(() => import("@/components/HomeSections").then((mod) => mod.FAQSection), { ssr: true });
@@ -22,12 +24,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Computer Institute in Pratappur | Vision IT",
     description: "Vision IT Computer Institute, Pratappur (Surajpur). Offline BCC, DCA, ADCA, MDCA and PGDCA courses with 70% practical lab training. Call 8103170595.",
-    url: "https://www.visionitinstitute.com",
-    type: "website",
-  },
+    url: SITE_URL,
+  }),
 };
 
 async function getBlogs() {
@@ -56,14 +57,22 @@ export default async function Home() {
 
   const educationalOrganizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "@id": "https://www.visionitinstitute.com/#organization",
+    "@type": ["EducationalOrganization", "LocalBusiness"],
+    "@id": ORGANIZATION_ID,
     "name": "Vision IT Computer Institute",
-    "url": "https://www.visionitinstitute.com",
+    "url": SITE_URL,
+    "logo": "https://res.cloudinary.com/ddiooxxks/image/upload/f_auto,q_auto/logo_unnut8.png",
+    "image": `${SITE_URL}/opengraph-image`,
     "telephone": "+918103170595",
     "email": "info@visionitinstitute.com",
     "foundingDate": "2026",
     "openingHours": "Mo-Sa 08:00-16:00",
+    "priceRange": "₹599 - ₹16,999",
+    "areaServed": [
+      { "@type": "City", "name": "Pratappur" },
+      { "@type": "AdministrativeArea", "name": "Surajpur" },
+      { "@type": "State", "name": "Chhattisgarh" },
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Shubham Gift Gallery, 2nd Floor, Kadampara Chowk",
@@ -71,6 +80,19 @@ export default async function Home() {
       "addressRegion": "Chhattisgarh",
       "postalCode": "497223",
       "addressCountry": "IN",
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Offline Computer Courses",
+      "itemListElement": [
+        { "@type": "Course", "name": "Basic Computer Course (BCC)", "url": `${SITE_URL}/courses/bcc` },
+        { "@type": "Course", "name": "Diploma in Computer Applications (DCA)", "url": `${SITE_URL}/courses/dca` },
+        { "@type": "Course", "name": "Advanced Diploma in Computer Applications (ADCA)", "url": `${SITE_URL}/courses/adca` },
+        { "@type": "Course", "name": "Master Diploma in Computer Applications (MDCA)", "url": `${SITE_URL}/courses/mdca` },
+        { "@type": "Course", "name": "Post Graduate Diploma in Computer Applications (PGDCA)", "url": `${SITE_URL}/courses/pgdca` },
+        { "@type": "Course", "name": "Tally Prime with GST", "url": `${SITE_URL}/courses/tally` },
+        { "@type": "Course", "name": "School Computer Tuition (Class 6th – 11th)", "url": `${SITE_URL}/courses/school-tuition` },
+      ],
     },
     "sameAs": [
       "https://facebook.com/visionitinstitute",
@@ -156,12 +178,12 @@ export default async function Home() {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-12">
-            <Link
+            <SmartLink
               href="/inquiry"
               className="px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-normal text-sm sm:text-base rounded-full shadow-lg shadow-blue-500/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
             >
               Apply Now
-            </Link>
+            </SmartLink>
             <a
               href="tel:+918103170595"
               className="px-7 py-3.5 bg-slate-950 hover:bg-black text-white font-normal text-sm sm:text-base rounded-full shadow-md hover:-translate-y-0.5 transition-all duration-300"
@@ -287,15 +309,15 @@ export default async function Home() {
         </p>
 
         <div className="text-center mt-8">
-          <Link href="/courses" className="inline-flex items-center gap-2 font-normal text-sm text-blue-700 hover:text-blue-800 transition-colors group">
+          <SmartLink href="/courses" className="inline-flex items-center gap-2 font-normal text-sm text-blue-700 hover:text-blue-800 transition-colors group">
             View All Courses
             <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-          </Link>
+          </SmartLink>
         </div>
       </section>
 
       {/* 3. Why Vision IT Section */}
-      <section className="bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-y border-slate-100 relative overflow-hidden z-10 mt-16">
+      <section className="cv-auto bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-y border-slate-100 relative overflow-hidden z-10 mt-16">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 font-normal rounded-full text-xs border border-blue-200/50 mb-3">
@@ -361,7 +383,7 @@ export default async function Home() {
       </section>
 
       {/* 4. About Snippet */}
-      <section className="bg-slate-50 border-b border-slate-100 py-16 md:py-20 relative overflow-hidden">
+      <section className="cv-auto bg-slate-50 border-b border-slate-100 py-16 md:py-20 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
           <span className="inline-flex items-center gap-2 px-3 py-1 bg-white text-blue-700 font-normal rounded-full text-xs border border-blue-200/50 mb-4 shadow-sm">
             About Vision IT
@@ -372,15 +394,15 @@ export default async function Home() {
           <p className="text-slate-950 text-sm md:text-base leading-relaxed font-normal max-w-2xl mx-auto mb-6">
             Vision IT Computer Institute was established in 2026 in Pratappur, Surajpur (C.G.). We operate as an authorized franchise branch of Drishti Computer Education. Our mission is simple: providing local students with authentic, practical computer training.
           </p>
-          <Link href="/about" className="inline-flex items-center gap-1.5 text-sm font-normal text-blue-700 hover:text-blue-800 transition-colors">
+          <SmartLink href="/about" className="inline-flex items-center gap-1.5 text-sm font-normal text-blue-700 hover:text-blue-800 transition-colors">
             Read More About Us →
-          </Link>
+          </SmartLink>
         </div>
       </section>
 
       {/* 5. Latest Blogs Section */}
       {latestBlogs.length > 0 && (
-        <section className="bg-white py-16 md:py-20 relative overflow-hidden border-b border-slate-100">
+        <section className="cv-auto bg-white py-16 md:py-20 relative overflow-hidden border-b border-slate-100">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl relative z-10">
             <div className="text-center mb-12">
               <span className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 font-normal rounded-full text-xs border border-blue-200/50">
@@ -393,7 +415,7 @@ export default async function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {latestBlogs.map((blog: any) => (
-                <Link href={`/blog/${blog.slug}`} key={blog.id} className="block group h-full">
+                <SmartLink href={`/blog/${blog.slug}`} key={blog.id} className="block group h-full">
                   <div className="bg-slate-50 border border-slate-200/60 rounded-3xl p-5 hover:bg-white hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 group flex flex-col justify-between h-full">
                     <div>
                       {blog.image_url && (
@@ -402,6 +424,8 @@ export default async function Home() {
                             src={blog.image_url}
                             alt={blog.title}
                             fill
+                            loading="lazy"
+                            decoding="async"
                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                             sizes="(max-width: 768px) 100vw, 33vw"
                           />
@@ -437,24 +461,26 @@ export default async function Home() {
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </div>
                   </div>
-                </Link>
+                </SmartLink>
               ))}
             </div>
 
             <div className="text-center mt-10">
-              <Link href="/blog" className="inline-flex items-center gap-2 font-normal text-sm text-blue-700 hover:text-blue-800 transition-colors">
+              <SmartLink href="/blog" className="inline-flex items-center gap-2 font-normal text-sm text-blue-700 hover:text-blue-800 transition-colors">
                 Explore All Articles →
-              </Link>
+              </SmartLink>
             </div>
           </div>
         </section>
       )}
 
-      {/* 6. Google Reviews Section */}
-      <GoogleReviews />
+      {/* 6. Google Reviews Section (mounts only when scrolled near viewport) */}
+      <LazySection minHeight={380} className="container mx-auto px-4 sm:px-6 lg:px-8 my-12">
+        <GoogleReviews />
+      </LazySection>
 
       {/* 7. Contact CTA Section */}
-      <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 relative z-10">
+      <section className="cv-auto container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 relative z-10">
         <div className="p-6 sm:p-10 text-center max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-sm">
           <h2 className="text-2xl md:text-3xl font-normal text-slate-950 mb-3 tracking-tight">
             Ready to Learn Computers in <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Pratappur?</span>
@@ -486,8 +512,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 8. Instagram / Social Section */}
-      <SocialSection />
+      {/* 8. Instagram / Social Section (mounts only when scrolled near viewport) */}
+      <LazySection minHeight={420} className="my-8">
+        <SocialSection />
+      </LazySection>
 
       {/* 9. FAQ Section */}
       <FAQSection />

@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Refund & Cancellation Policy",
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/refund",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Refund & Cancellation Policy",
     description:
       "Read the detailed fee refund, cancellation, and course withdrawal policy at Vision IT Computer Institute.",
-    url: "/refund",
-  },
+    url: `${SITE_URL}/refund`,
+  }),
 };
 
 export default function RefundPage() {

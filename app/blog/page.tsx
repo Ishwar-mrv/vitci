@@ -1,10 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import fs from "fs";
 import path from "path";
 import Image from "next/image";
 import { Metadata } from "next";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Computer Education & Career Blog",
@@ -12,14 +13,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/blog",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Computer Education & Career Blog",
     description: "Computer education updates, course guidance, career tips, and announcements from Vision IT Computer Institute in Pratappur.",
-    url: "/blog",
-  },
+    url: `${SITE_URL}/blog`,
+  }),
 };
 
-export const revalidate = 0;
+export const revalidate = 3600;
 
 async function getBlogs() {
   const blogsFilePath = path.join(process.cwd(), "features", "blog", "data", "blogs.json");
@@ -46,8 +47,37 @@ export default async function BlogListingPage() {
       return dateB - dateA;
     });
 
+  const blogCollectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Vision IT Computer Education & Career Blog",
+    url: `${SITE_URL}/blog`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: sortedBlogs.map((blog: any, idx: number) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: `${SITE_URL}/blog/${blog.slug}`,
+        name: blog.title,
+      })),
+    },
+  };
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+  ]);
+
   return (
     <main className="w-full bg-gray-50 pb-32 min-h-screen overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogCollectionJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       {/* Header */}
       <section className="bg-white pt-24 pb-16 border-b relative overflow-hidden">
@@ -81,7 +111,7 @@ export default async function BlogListingPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
 
             {sortedBlogs.map((blog: any) => (
-              <Link href={`/blog/${blog.slug}`} key={blog.id} className="block group">
+              <SmartLink href={`/blog/${blog.slug}`} key={blog.id} className="block group">
                 <Card className="hover:-translate-y-2 hover:shadow-xl border border-slate-200 transition-all duration-300 flex flex-col overflow-hidden rounded-2xl h-full bg-white">
                   {blog.image_url && (
                     <div className="relative w-full h-44 overflow-hidden">
@@ -89,6 +119,8 @@ export default async function BlogListingPage() {
                         src={blog.image_url}
                         alt={blog.title}
                         fill
+                        loading="lazy"
+                        decoding="async"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
@@ -120,7 +152,7 @@ export default async function BlogListingPage() {
                     </span>
                   </CardContent>
                 </Card>
-              </Link>
+              </SmartLink>
             ))}
 
           </div>

@@ -2,26 +2,21 @@ import { Button } from "@/components/ui/Button";
 import { PortalLink } from "@/components/PortalLink";
 import { Metadata } from "next";
 import Link from "next/link";
+import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: "Vision Learn | Student Login",
-  },
+  title: "Vision Learn — Digital LMS Portal",
   description:
-    "Student login portal for enrolled students of Vision IT Computer Institute.",
-  robots: {
-    index: false,
-    follow: false,
-  },
+    "Vision Learn is the digital Learning Management System (LMS) for Vision IT Computer Institute students with notes, recorded lectures, quizzes, and progress tracking.",
   alternates: {
     canonical: "/learn",
   },
-  openGraph: {
-    title: "Vision Learn | Student Login",
+  ...buildSocialMetadata({
+    title: "Vision Learn — Digital LMS Portal",
     description:
-      "Student login portal for enrolled students of Vision IT Computer Institute.",
-    url: "/learn",
-  },
+      "Vision Learn is the digital Learning Management System (LMS) for Vision IT Computer Institute students with notes, recorded lectures, quizzes, and progress tracking.",
+    url: `${SITE_URL}/learn`,
+  }),
 };
 
 /* ─── Icon Components ─── */
@@ -217,8 +212,17 @@ const comparisonData = [
 
 
 export default function LearnPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Vision Learn", path: "/learn" },
+  ]);
+
   return (
     <main className="min-h-screen bg-white pt-20 flex flex-col relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       {/* ════════════════════════════════════════════════════════════
           1. HERO SECTION

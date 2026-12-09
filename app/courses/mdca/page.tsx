@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CourseDetailsView, { CourseData } from "@/components/CourseDetailsView";
+import { buildBreadcrumbJsonLd, buildCourseJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "MDCA Course in Pratappur | Master Diploma in Computer Applications",
@@ -7,11 +8,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/courses/mdca",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "MDCA Course in Pratappur | Master Diploma in Computer Applications",
     description: "MDCA course at Vision IT Pratappur: 18 months comprehensive master diploma, offline lab, 70% practical. MS Office, DTP, Tally Prime with GST, C/C++, Web Design, SQL. Fee ₹15,999.",
-    url: "/courses/mdca",
-  },
+    url: `${SITE_URL}/courses/mdca`,
+    imageUrl: "/courses/mdca/opengraph-image",
+    imageAlt: "Master Diploma in Computer Applications (MDCA) at Vision IT Pratappur",
+  }),
 };
 
 const mdcaData: CourseData = {
@@ -109,38 +112,29 @@ const mdcaData: CourseData = {
 };
 
 export default function MdcaCoursePage() {
-  const courseJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "Master Diploma in Computer Applications (MDCA)",
-    "description": "18-month comprehensive master diploma covering MS Office, DTP (Photoshop, CorelDRAW), Tally Prime with GST, C/C++ programming, SQL databases, web design, and bilingual typing at Vision IT Pratappur.",
-    "url": "https://www.visionitinstitute.com/courses/mdca",
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": "Vision IT Computer Institute",
-      "url": "https://www.visionitinstitute.com",
-    },
-    "timeRequired": "P18M",
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "Offline",
-      "courseWorkload": "P18M",
-      "inLanguage": "hi",
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "15999",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "category": "Paid",
-    },
-  };
+  const courseJsonLd = buildCourseJsonLd({
+    name: "Master Diploma in Computer Applications (MDCA)",
+    description: "18-month comprehensive master diploma covering MS Office, DTP (Photoshop, CorelDRAW), Tally Prime with GST, C/C++ programming, SQL databases, web design, and bilingual typing at Vision IT Pratappur.",
+    slug: "mdca",
+    durationIso: "P18M",
+    price: "15999",
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+    { name: "MDCA", path: "/courses/mdca" },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <CourseDetailsView course={mdcaData} />
     </>

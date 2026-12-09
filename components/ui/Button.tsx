@@ -1,6 +1,6 @@
 import { ButtonHTMLAttributes, forwardRef } from "react";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline" | "ghost";
@@ -39,9 +39,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     if (href) {
       return (
-        <Link href={href} className={classes} {...(props as any)}>
+        <SmartLink href={href} className={classes} {...(props as any)}>
           {props.children}
-        </Link>
+        </SmartLink>
       );
     }
 

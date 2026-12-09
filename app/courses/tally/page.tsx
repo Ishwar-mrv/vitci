@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CourseDetailsView, { CourseData } from "@/components/CourseDetailsView";
+import { buildBreadcrumbJsonLd, buildCourseJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Tally Prime with GST Course in Pratappur",
@@ -7,11 +8,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/courses/tally",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Tally Prime with GST Course in Pratappur",
     description: "Tally Prime with GST certificate course in Pratappur: 3 months, offline practical accounting, ledger, vouchers, inventory, GST billing. Fee Rs 4,499.",
-    url: "/courses/tally",
-  },
+    url: `${SITE_URL}/courses/tally`,
+    imageUrl: "/courses/tally/opengraph-image",
+    imageAlt: "Tally Prime with GST Course at Vision IT Pratappur",
+  }),
 };
 
 const tallyData: CourseData = {
@@ -99,38 +102,29 @@ const tallyData: CourseData = {
 };
 
 export default function TallyCoursePage() {
-  const courseJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "Tally Prime with GST",
-    "description": "3-month intensive offline accounting course covering company creation, ledger posting, inventory management, voucher entries, GST billing, and balance sheet.",
-    "url": "https://www.visionitinstitute.com/courses/tally",
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": "Vision IT Computer Institute",
-      "url": "https://www.visionitinstitute.com",
-    },
-    "timeRequired": "P3M",
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "Offline",
-      "courseWorkload": "P3M",
-      "inLanguage": "hi",
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "4499",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "category": "Paid",
-    },
-  };
+  const courseJsonLd = buildCourseJsonLd({
+    name: "Tally Prime with GST",
+    description: "3-month intensive offline accounting course covering company creation, ledger posting, inventory management, voucher entries, GST billing, and balance sheet.",
+    slug: "tally",
+    durationIso: "P3M",
+    price: "4499",
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+    { name: "Tally Prime with GST", path: "/courses/tally" },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <CourseDetailsView course={tallyData} />
     </>

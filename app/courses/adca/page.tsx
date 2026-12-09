@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CourseDetailsView, { CourseData } from "@/components/CourseDetailsView";
+import { buildBreadcrumbJsonLd, buildCourseJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "ADCA Course in Pratappur | Advanced Diploma in Computer Applications",
@@ -7,11 +8,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/courses/adca",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "ADCA Course in Pratappur | Advanced Diploma in Computer Applications",
     description: "ADCA course in Pratappur: 12 months, offline, 70% practical. MS Office, DTP (Photoshop, CorelDRAW), C/C++, Tally. Fee Rs 14,999.",
-    url: "/courses/adca",
-  },
+    url: `${SITE_URL}/courses/adca`,
+    imageUrl: "/courses/adca/opengraph-image",
+    imageAlt: "Advanced Diploma in Computer Applications (ADCA) at Vision IT Pratappur",
+  }),
 };
 
 const adcaData: CourseData = {
@@ -104,38 +107,29 @@ const adcaData: CourseData = {
 };
 
 export default function AdcaCoursePage() {
-  const courseJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "Advanced Diploma in Computer Applications (ADCA)",
-    "description": "12-month advanced diploma covering MS Office, DTP (Photoshop, CorelDRAW), C/C++ programming fundamentals, relational database management, and Tally accounting.",
-    "url": "https://www.visionitinstitute.com/courses/adca",
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": "Vision IT Computer Institute",
-      "url": "https://www.visionitinstitute.com",
-    },
-    "timeRequired": "P12M",
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "Offline",
-      "courseWorkload": "P12M",
-      "inLanguage": "hi",
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "14999",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "category": "Paid",
-    },
-  };
+  const courseJsonLd = buildCourseJsonLd({
+    name: "Advanced Diploma in Computer Applications (ADCA)",
+    description: "12-month advanced diploma covering MS Office, DTP (Photoshop, CorelDRAW), C/C++ programming fundamentals, relational database management, and Tally accounting.",
+    slug: "adca",
+    durationIso: "P12M",
+    price: "14999",
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+    { name: "ADCA", path: "/courses/adca" },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <CourseDetailsView course={adcaData} />
     </>

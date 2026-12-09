@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CourseDetailsView, { CourseData } from "@/components/CourseDetailsView";
+import { buildBreadcrumbJsonLd, buildCourseJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "PGDCA Course in Pratappur | Post Graduate Diploma in Computer Applications",
@@ -7,11 +8,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/courses/pgdca",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "PGDCA Course in Pratappur | Post Graduate Diploma in Computer Applications",
     description: "PGDCA course in Pratappur for graduates: 12 months, offline, 70% practical. C++, DBMS, HTML/CSS, Tally, networking. Fee Rs 16,999.",
-    url: "/courses/pgdca",
-  },
+    url: `${SITE_URL}/courses/pgdca`,
+    imageUrl: "/courses/pgdca/opengraph-image",
+    imageAlt: "Post Graduate Diploma in Computer Applications (PGDCA) at Vision IT Pratappur",
+  }),
 };
 
 const pgdcaData: CourseData = {
@@ -104,38 +107,29 @@ const pgdcaData: CourseData = {
 };
 
 export default function PgdcaCoursePage() {
-  const courseJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "Post Graduate Diploma in Computer Applications (PGDCA)",
-    "description": "12-month post-graduate diploma for graduates covering C++ OOP, database design, web technologies, and computerized accounting.",
-    "url": "https://www.visionitinstitute.com/courses/pgdca",
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": "Vision IT Computer Institute",
-      "url": "https://www.visionitinstitute.com",
-    },
-    "timeRequired": "P12M",
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "Offline",
-      "courseWorkload": "P12M",
-      "inLanguage": "hi",
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "16999",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "category": "Paid",
-    },
-  };
+  const courseJsonLd = buildCourseJsonLd({
+    name: "Post Graduate Diploma in Computer Applications (PGDCA)",
+    description: "12-month post-graduate diploma for graduates covering C++ OOP, database design, web technologies, and computerized accounting.",
+    slug: "pgdca",
+    durationIso: "P12M",
+    price: "16999",
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+    { name: "PGDCA", path: "/courses/pgdca" },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <CourseDetailsView course={pgdcaData} />
     </>

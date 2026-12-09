@@ -4,8 +4,9 @@ import { ProfileForm } from "@/features/auth/components/ProfileForm";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "My Profile | Vision IT Computer Institute",
+  title: "My Profile",
   description: "Complete and manage your student profile.",
+  robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";

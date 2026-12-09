@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CourseDetailsView, { CourseData } from "@/components/CourseDetailsView";
+import { buildBreadcrumbJsonLd, buildCourseJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "DCA Course in Pratappur | Diploma in Computer Applications",
@@ -7,11 +8,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/courses/dca",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "DCA Course in Pratappur | Diploma in Computer Applications",
     description: "DCA course in Pratappur: 12 months, offline, 70% practical. MS Office, C language, database, HTML, Tally, GST. Fee Rs 13,999.",
-    url: "/courses/dca",
-  },
+    url: `${SITE_URL}/courses/dca`,
+    imageUrl: "/courses/dca/opengraph-image",
+    imageAlt: "Diploma in Computer Applications (DCA) at Vision IT Pratappur",
+  }),
 };
 
 const dcaData: CourseData = {
@@ -104,38 +107,29 @@ const dcaData: CourseData = {
 };
 
 export default function DcaCoursePage() {
-  const courseJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "Diploma in Computer Applications (DCA)",
-    "description": "12-month foundational diploma covering computer fundamentals, office automation, programming logic in C, relational databases, web design, and Tally accounting.",
-    "url": "https://www.visionitinstitute.com/courses/dca",
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": "Vision IT Computer Institute",
-      "url": "https://www.visionitinstitute.com",
-    },
-    "timeRequired": "P12M",
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "Offline",
-      "courseWorkload": "P12M",
-      "inLanguage": "hi",
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "13999",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "category": "Paid",
-    },
-  };
+  const courseJsonLd = buildCourseJsonLd({
+    name: "Diploma in Computer Applications (DCA)",
+    description: "12-month foundational diploma covering computer fundamentals, office automation, programming logic in C, relational databases, web design, and Tally accounting.",
+    slug: "dca",
+    durationIso: "P12M",
+    price: "13999",
+  });
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+    { name: "DCA", path: "/courses/dca" },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <CourseDetailsView course={dcaData} />
     </>

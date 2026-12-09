@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/privacy",
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Privacy Policy",
     description:
       "Learn how Vision IT Computer Institute collects, uses, and protects your personal data.",
-    url: "/privacy",
-  },
+    url: `${SITE_URL}/privacy`,
+  }),
 };
 
 export default function PrivacyPage() {

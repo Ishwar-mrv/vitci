@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { SmartLink } from "@/components/ui/SmartLink";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -47,7 +47,7 @@ export default function Footer() {
           {/* Column 1: Logo & Description (Wide) */}
           <div className="col-span-2 md:col-span-12 lg:col-span-4 flex flex-col justify-between">
             <div>
-              <Link
+              <SmartLink
                 href="/"
                 className="flex items-center gap-3 transition-transform hover:scale-[1.01] active:scale-[0.99] w-fit"
               >
@@ -68,7 +68,7 @@ export default function Footer() {
                     Computer Institute
                   </span>
                 </div>
-              </Link>
+              </SmartLink>
               <p className="mt-5 text-sm text-slate-950 max-w-sm leading-relaxed font-normal">
                 Vision IT Computer Institute is a computer training institute in Pratappur, Surajpur (C.G.), running since 2026 as a franchise branch of Drishti Computer Education.
               </p>
@@ -216,15 +216,15 @@ export default function Footer() {
           </p>
 
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-blue-700 transition-colors duration-300">
+            <SmartLink href="/privacy" className="hover:text-blue-700 transition-colors duration-300">
               Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-blue-700 transition-colors duration-300">
+            </SmartLink>
+            <SmartLink href="/terms" className="hover:text-blue-700 transition-colors duration-300">
               Terms of Service
-            </Link>
-            <Link href="/refund" className="hover:text-blue-700 transition-colors duration-300">
+            </SmartLink>
+            <SmartLink href="/refund" className="hover:text-blue-700 transition-colors duration-300">
               Refund Policy
-            </Link>
+            </SmartLink>
           </div>
         </div>
       </div>
@@ -244,7 +244,7 @@ interface FooterLinkProps {
 function FooterLink({ href, children, className, target, rel }: FooterLinkProps) {
   return (
     <li>
-      <Link
+      <SmartLink
         href={href}
         target={target}
         rel={rel}
@@ -256,7 +256,7 @@ function FooterLink({ href, children, className, target, rel }: FooterLinkProps)
         <span className="group-hover:translate-x-1 transition-transform duration-300 ease-out">
           {children}
         </span>
-      </Link>
+      </SmartLink>
     </li>
   );
 }
