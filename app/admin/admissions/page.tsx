@@ -23,14 +23,14 @@ export default async function AdminAdmissionsPage() {
     redirect("/login?redirect=/admin/admissions");
   }
 
-  // Fetch user profile role to verify they are an admin
+  // Fetch user profile role to verify they are an admin and not blocked
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role")
+    .select("role, is_blocked")
     .eq("id", user.id)
     .single();
 
-  if (!profile || profile.role !== "admin") {
+  if (!profile || profile.role !== "admin" || profile.is_blocked) {
     redirect("/unauthorized");
   }
 

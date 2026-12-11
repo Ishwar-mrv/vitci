@@ -1,11 +1,11 @@
 "use server";
 
 import { revalidatePath, revalidateTag } from "next/cache";
-import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { requireAdmin } from "@/lib/require-admin";
 
 export async function saveCourse(formData: any) {
   try {
-    const supabase = await createServerSupabaseClient();
+    const { supabase } = await requireAdmin();
 
     // Clean data
     const cleanData = { ...formData };
@@ -76,7 +76,7 @@ export async function saveCourse(formData: any) {
 
 export async function deleteCourse(id: string) {
   try {
-    const supabase = await createServerSupabaseClient();
+    const { supabase } = await requireAdmin();
 
     const { error } = await supabase
       .from("courses")

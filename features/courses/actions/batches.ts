@@ -3,11 +3,13 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import fs from "fs";
 import path from "path";
+import { requireAdmin } from "@/lib/require-admin";
 
 const batchesFilePath = path.join(process.cwd(), "features", "courses", "data", "batches.json");
 
 export async function saveBatch(formData: any) {
   try {
+    await requireAdmin();
     let batches: any[] = [];
     if (fs.existsSync(batchesFilePath)) {
       batches = JSON.parse(fs.readFileSync(batchesFilePath, "utf-8"));
@@ -37,6 +39,7 @@ export async function saveBatch(formData: any) {
 
 export async function deleteBatch(id: string) {
   try {
+    await requireAdmin();
     let batches: any[] = [];
     if (fs.existsSync(batchesFilePath)) {
       batches = JSON.parse(fs.readFileSync(batchesFilePath, "utf-8"));

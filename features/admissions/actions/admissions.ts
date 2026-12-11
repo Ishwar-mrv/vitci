@@ -1,11 +1,37 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { createAdminSupabaseClient, createServerSupabaseClient } from "@/lib/supabase-server";
 import bcrypt from "bcryptjs";
+import {
+  generateSixDigitOtp,
+  getClientIp,
+  getTextBeeConfig,
+  isRateLimited,
+  requireAdmin,
+  requireAuthenticatedUser,
+} from "@/lib/require-admin";
 
-const TEXTBEE_DEVICE_ID = process.env.TEXTBEE_DEVICE_ID || "6a4ccfef9317f40a16f2e151";
-const TEXTBEE_API_KEY = process.env.TEXTBEE_API_KEY || "edaf6794-b331-4913-8370-0ec81f8d6df5";
+async function assertAdmissionOwnerOrAdmin(admissionId: string) {
+  const { supabase, user, profile } = await requireAuthenticatedUser();
+  const isAdmin = profile?.role === "admin";
+
+  const { data: admission, error } = await supabase
+    .from("admissions")
+    .select("id, user_id, phone, document_verified, admission_no")
+    .eq("id", admissionId)
+    .single();
+
+  if (error || !admission) {
+    throw new Error("Could not find admission record.");
+  }
+
+  if (!isAdmin && admission.user_id !== user.id) {
+    throw new Error("Forbidden");
+  }
+
+  return { supabase, user, isAdmin, admission };
+}
 
 export async function submitAdmission(formData: any) {
   try {
@@ -82,8 +108,8 @@ export async function submitAdmission(formData: any) {
 
 export async function deleteAdmissionEntry(id: string) {
   try {
-    const supabase = await createServerSupabaseClient();
-    
+    const { supabase } = await requireAdmin();
+
     const { error } = await supabase
       .from("admissions")
       .delete()
@@ -113,9 +139,10 @@ export async function updateAdmissionPersonalDetails(
   }
 ) {
   try {
-    const supabase = await createServerSupabaseClient();
+    const { supabase, user } = await assertAdmissionOwnerOrAdmin(admissionId);
+    const adminClient = createAdminSupabaseClient();
 
-    const { error } = await supabase
+    const { error } = await adminClient
       .from("admissions")
       .update({
         father_name: details.father_name,
@@ -132,21 +159,18 @@ export async function updateAdmissionPersonalDetails(
     if (error) throw error;
 
     // Sync to user profile if logged in
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      await supabase
-        .from("profiles")
-        .update({
-          father_name: details.father_name,
-          mother_name: details.mother_name,
-          dob: details.dob,
-          gender: details.gender,
-          category: details.category,
-          address: details.address,
-          qualification: details.qualification,
-        })
-        .eq("id", user.id);
-    }
+    await supabase
+      .from("profiles")
+      .update({
+        father_name: details.father_name,
+        mother_name: details.mother_name,
+        dob: details.dob,
+        gender: details.gender,
+        category: details.category,
+        address: details.address,
+        qualification: details.qualification,
+      })
+      .eq("id", user.id);
 
     revalidatePath("/dashboard");
     revalidatePath(`/inquiry/pipeline/${admissionId}`);
@@ -167,9 +191,10 @@ export async function updateAdmissionDocuments(
   }
 ) {
   try {
-    const supabase = await createServerSupabaseClient();
+    const { supabase, user } = await assertAdmissionOwnerOrAdmin(admissionId);
+    const adminClient = createAdminSupabaseClient();
 
-    const { error } = await supabase
+    const { error } = await adminClient
       .from("admissions")
       .update({
         photo_url: docs.photo_url,
@@ -182,18 +207,15 @@ export async function updateAdmissionDocuments(
     if (error) throw error;
 
     // Sync to user profile if logged in and mark profile as completed
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      await supabase
-        .from("profiles")
-        .update({
-          photo_url: docs.photo_url,
-          signature_url: docs.signature_url,
-          identity_proof_url: docs.identity_proof_url,
-          is_profile_completed: true,
-        })
-        .eq("id", user.id);
-    }
+    await supabase
+      .from("profiles")
+      .update({
+        photo_url: docs.photo_url,
+        signature_url: docs.signature_url,
+        identity_proof_url: docs.identity_proof_url,
+        is_profile_completed: true,
+      })
+      .eq("id", user.id);
 
     revalidatePath("/dashboard");
     revalidatePath(`/inquiry/pipeline/${admissionId}`);
@@ -208,7 +230,7 @@ export async function updateAdmissionDocuments(
 // 👑 Admin Document Verification (Step 5)
 export async function verifyAdmissionDocuments(admissionId: string, verified: boolean) {
   try {
-    const supabase = await createServerSupabaseClient();
+    const { supabase } = await requireAdmin();
 
     const { error } = await supabase
       .from("admissions")
@@ -247,10 +269,11 @@ export async function verifyAdmissionDocuments(admissionId: string, verified: bo
 // 🔑 Create Student Account & Course Enrollment (Step 7)
 export async function createStudentAccountAction(admissionId: string) {
   try {
-    const supabase = await createServerSupabaseClient();
+    const { isAdmin } = await assertAdmissionOwnerOrAdmin(admissionId);
+    const adminClient = createAdminSupabaseClient();
 
     // 1. Get admission details
-    const { data: admission, error: fetchError } = await supabase
+    const { data: admission, error: fetchError } = await adminClient
       .from("admissions")
       .select("*, courses(course_code, title)")
       .eq("id", admissionId)
@@ -260,8 +283,12 @@ export async function createStudentAccountAction(admissionId: string) {
       throw new Error("Could not find admission record.");
     }
 
+    if (!admission.document_verified && !isAdmin) {
+      throw new Error("Documents must be verified before creating a student account.");
+    }
+
     // Check if payment is completed
-    const { data: payment } = await supabase
+    const { data: payment } = await adminClient
       .from("admission_payments")
       .select("id")
       .eq("admission_id", admissionId)
@@ -273,7 +300,7 @@ export async function createStudentAccountAction(admissionId: string) {
     }
 
     // 2. Check if student already exists for this admission
-    const { data: existingStudent } = await supabase
+    const { data: existingStudent } = await adminClient
       .from("students")
       .select("id, student_id")
       .eq("admission_id", admissionId)
@@ -284,7 +311,7 @@ export async function createStudentAccountAction(admissionId: string) {
     }
 
     // Check if student already exists with this email to avoid unique constraint violation
-    const { data: studentByEmail } = await supabase
+    const { data: studentByEmail } = await adminClient
       .from("students")
       .select("id, student_id")
       .eq("email", admission.email)
@@ -298,7 +325,7 @@ export async function createStudentAccountAction(admissionId: string) {
       const idPrefix = `VIT${year}STD`;
 
       // Find the highest existing student_id for this year
-      const { data: latestStudents } = await supabase
+      const { data: latestStudents } = await adminClient
         .from("students")
         .select("student_id")
         .ilike("student_id", `${idPrefix}%`)
@@ -323,7 +350,7 @@ export async function createStudentAccountAction(admissionId: string) {
         const sequence = String(nextNum + attempts).padStart(3, "0");
         const candidate = `${idPrefix}${sequence}`;
 
-        const { data: existing } = await supabase
+        const { data: existing } = await adminClient
           .from("students")
           .select("id")
           .eq("student_id", candidate)
@@ -346,7 +373,7 @@ export async function createStudentAccountAction(admissionId: string) {
       const plainPassword = `${capitalizedFirstName}@${last4Phone}`;
 
       // 5. Hash Password
-      const hashedPassword = await bcrypt.hash(plainPassword, 10);
+      const hashedPassword = await bcrypt.hash(plainPassword, 12);
 
       // Format address for students table if it was JSON string
       let formattedAddress = admission.address;
@@ -360,7 +387,7 @@ export async function createStudentAccountAction(admissionId: string) {
       }
 
       // 6. Insert into students table
-      const { data: newStudent, error: studentError } = await supabase
+      const { data: newStudent, error: studentError } = await adminClient
         .from("students")
         .insert({
           student_id: studentId,
@@ -389,7 +416,7 @@ export async function createStudentAccountAction(admissionId: string) {
       targetStudent = newStudent;
     } else {
       // Link existing student to this admission record
-      await supabase
+      await adminClient
         .from("students")
         .update({ admission_id: admissionId })
         .eq("id", targetStudent.id);
@@ -397,7 +424,7 @@ export async function createStudentAccountAction(admissionId: string) {
 
     // 7. Create enrollment (if not already enrolled)
     if (targetStudent) {
-      const { data: existingEnrollment } = await supabase
+      const { data: existingEnrollment } = await adminClient
         .from("enrollments")
         .select("id")
         .eq("student_id", targetStudent.id)
@@ -405,7 +432,7 @@ export async function createStudentAccountAction(admissionId: string) {
         .maybeSingle();
 
       if (!existingEnrollment) {
-        await supabase
+        await adminClient
           .from("enrollments")
           .insert({
             student_id: targetStudent.id,
@@ -432,22 +459,41 @@ export async function sendAdmissionOtp(phone: string) {
     return { error: "Please enter a valid 10-digit mobile number." };
   }
 
-  const supabase = await createServerSupabaseClient();
+  let authCtx;
+  try {
+    authCtx = await requireAuthenticatedUser();
+  } catch {
+    return { error: "Unauthorized access." };
+  }
 
-  // Generate 6-digit OTP
-  const otp = Math.floor(100000 + Math.random() * 900000).toString();
-  console.log("--- ADMISSION OTP (FOR TESTING) for", sanitizedPhone, ":", otp);
+  const ip = await getClientIp();
+  if (
+    isRateLimited(`adm-otp-send:ip:${ip}`, 5, 10 * 60 * 1000) ||
+    isRateLimited(`adm-otp-send:user:${authCtx.user.id}:${sanitizedPhone}`, 3, 10 * 60 * 1000)
+  ) {
+    return { error: "Too many OTP requests. Please wait a few minutes before retrying." };
+  }
+
+  const textBee = getTextBeeConfig();
+  if (!textBee) {
+    return { error: "SMS gateway is not configured." };
+  }
+
+  const adminClient = createAdminSupabaseClient();
+
+  // Generate 6-digit OTP using CSPRNG
+  const otp = generateSixDigitOtp();
   const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString(); // 10 minutes
 
   try {
     // 1. Clear old OTPs for this phone
-    await supabase
+    await adminClient
       .from("admission_otps")
       .delete()
       .eq("phone", sanitizedPhone);
 
     // 2. Save new OTP
-    const { error: insertError } = await supabase
+    const { error: insertError } = await adminClient
       .from("admission_otps")
       .insert({
         phone: sanitizedPhone,
@@ -461,12 +507,12 @@ export async function sendAdmissionOtp(phone: string) {
     }
 
     // 3. Send SMS via TextBee API
-    const textBeeUrl = `https://api.textbee.dev/api/v1/gateway/devices/${TEXTBEE_DEVICE_ID}/send-sms`;
+    const textBeeUrl = `https://api.textbee.dev/api/v1/gateway/devices/${textBee.deviceId}/send-sms`;
     const response = await fetch(textBeeUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-api-key": TEXTBEE_API_KEY,
+        "x-api-key": textBee.apiKey,
       },
       body: JSON.stringify({
         recipients: [`+91${sanitizedPhone}`],
@@ -504,11 +550,32 @@ export async function verifyAdmissionOtp(
     return { error: "OTP must be exactly 6 digits." };
   }
 
-  const supabase = await createServerSupabaseClient();
+  let ownerCtx;
+  try {
+    ownerCtx = await assertAdmissionOwnerOrAdmin(admissionId);
+  } catch (e: unknown) {
+    return { error: e instanceof Error ? e.message : "Unauthorized" };
+  }
+
+  const { isAdmin, admission } = ownerCtx;
+  const adminClient = createAdminSupabaseClient();
+  const expectedPhone = String(admission.phone || "").replace(/\D/g, "").slice(-10);
+  if (!isAdmin && expectedPhone && expectedPhone !== sanitizedPhone) {
+    return { error: "Mobile number does not match the admission record." };
+  }
+
+  const ip = await getClientIp();
+  if (
+    isRateLimited(`adm-otp-verify:ip:${ip}`, 10, 10 * 60 * 1000) ||
+    isRateLimited(`adm-otp-verify:${admissionId}:${sanitizedPhone}`, 5, 10 * 60 * 1000)
+  ) {
+    await adminClient.from("admission_otps").delete().eq("phone", sanitizedPhone);
+    return { error: "Too many failed OTP attempts. Please request a new OTP." };
+  }
 
   try {
     // 1. Fetch latest active OTP for this phone
-    const { data: otpRecord, error: otpError } = await supabase
+    const { data: otpRecord, error: otpError } = await adminClient
       .from("admission_otps")
       .select("*")
       .eq("phone", sanitizedPhone)
@@ -523,13 +590,13 @@ export async function verifyAdmissionOtp(
     }
 
     // 2. Delete the used OTP record
-    await supabase
+    await adminClient
       .from("admission_otps")
       .delete()
       .eq("id", otpRecord.id);
 
     // 3. Check if admission number is already generated
-    const { data: existingAdmission, error: fetchErr } = await supabase
+    const { data: existingAdmission, error: fetchErr } = await adminClient
       .from("admissions")
       .select("admission_no")
       .eq("id", admissionId)
@@ -546,7 +613,7 @@ export async function verifyAdmissionOtp(
       const currentYear = new Date().getFullYear();
       const prefix = `VIT${currentYear}ADM`;
 
-      const { count } = await supabase
+      const { count } = await adminClient
         .from("admissions")
         .select("id", { count: "exact", head: true })
         .like("admission_no", `${prefix}%`);
@@ -555,7 +622,7 @@ export async function verifyAdmissionOtp(
       admissionNo = `${prefix}${nextSeq}`;
 
       // 5. Update admission record with generated Admission No.
-      const { error: updateErr } = await supabase
+      const { error: updateErr } = await adminClient
         .from("admissions")
         .update({
           admission_no: admissionNo,

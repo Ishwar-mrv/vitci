@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { updateUserProfile, sendOtpSms, sendRegistrationSms, syncProfileFromStudent } from "@/features/auth/actions/auth";
+import { updateUserProfile, sendPhoneOtpSms, verifyPhoneOtpSms, sendRegistrationSms, syncProfileFromStudent } from "@/features/auth/actions/auth";
 import { 
   User, Mail, Phone, Calendar, MapPin, 
   GraduationCap, Upload, CheckCircle, AlertTriangle, ArrowLeft, ArrowRight, Lock, Key, Smartphone, Pencil
@@ -66,7 +66,6 @@ export function ProfileForm({
   const [showOtpModal, setShowOtpModal] = useState(false);
   const [otpCode, setOtpCode] = useState("");
   const [otpValues, setOtpValues] = useState<string[]>(Array(6).fill(""));
-  const [generatedOtp, setGeneratedOtp] = useState("");
   const [otpError, setOtpError] = useState<string | null>(null);
   const [registrationNumber, setRegistrationNumber] = useState<string | null>(profile?.roll_number || null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
@@ -415,13 +414,10 @@ export function ProfileForm({
     setOtpCode("");
     setOtpValues(Array(6).fill(""));
 
-    const randomOtp = Math.floor(100000 + Math.random() * 900000).toString();
-    setGeneratedOtp(randomOtp);
-
     try {
-      const smsRes = await sendOtpSms(formData.phone, randomOtp);
+      const smsRes = await sendPhoneOtpSms(formData.phone);
       if (!smsRes.success) {
-        setError("Failed to send OTP to your mobile number. Please check the number and try again.");
+        setError(smsRes.error || "Failed to send OTP to your mobile number. Please check the number and try again.");
         setLoading(false);
         return;
       }
@@ -435,14 +431,21 @@ export function ProfileForm({
 
   const handleVerifyOtpAndSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (otpCode !== generatedOtp) {
-      setOtpError("Invalid verification code. Please check the OTP and try again.");
+
+    if (otpCode.trim().length !== 6) {
+      setOtpError("Please enter the complete 6-digit OTP.");
       return;
     }
 
     setLoading(true);
     setOtpError(null);
+
+    const otpCheck = await verifyPhoneOtpSms(formData.phone, otpCode);
+    if (!otpCheck.success) {
+      setLoading(false);
+      setOtpError(otpCheck.error || "Invalid verification code. Please check the OTP and try again.");
+      return;
+    }
 
     try {
       const serializedAddress = JSON.stringify({

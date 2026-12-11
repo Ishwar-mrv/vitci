@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { 
   updateAdmissionPersonalDetails, 
   updateAdmissionDocuments, 
-  verifyAdmissionDocuments,
   createStudentAccountAction
 } from "@/features/admissions/actions/admissions";
 import Link from "next/link";
@@ -269,26 +268,6 @@ export function AdmissionPipelineClient({ admission }: AdmissionPipelineClientPr
       }
     } catch (err: any) {
       setError(err.message || "Failed to update documents.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Step 5 Developer Mode simulation: bypass review
-  const handleDevApprove = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await verifyAdmissionDocuments(admission.id, true);
-      if (res.error) {
-        setError(res.error);
-      } else {
-        setMaxAllowedStep(6);
-        setCurrentStep(6);
-        router.refresh();
-      }
-    } catch (err: any) {
-      setError(err.message || "Failed to execute developer bypass approval.");
     } finally {
       setLoading(false);
     }
@@ -940,24 +919,6 @@ export function AdmissionPipelineClient({ admission }: AdmissionPipelineClientPr
 
                   <div className="pt-2">
                     <span className="text-xs text-slate-400 block font-medium">Please refresh the dashboard page later for status updates.</span>
-                  </div>
-
-                  {/* Developer bypass panel */}
-                  <div className="p-5 border border-dashed border-blue-200 rounded-2xl bg-blue-50/20 text-left space-y-3.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-black px-2 py-0.5 bg-blue-600 text-white rounded uppercase tracking-wider">DEV MODE</span>
-                      <span className="text-xs font-bold text-blue-900">Simulate Document Review</span>
-                    </div>
-                    <p className="text-xs text-slate-500 leading-normal">
-                      For testing purposes, bypass the administrative review and instantly verify student documents to advance to the payment step.
-                    </p>
-                    <button
-                      disabled={loading}
-                      onClick={handleDevApprove}
-                      className="w-full py-2 bg-blue-600 hover:bg-slate-900 text-white rounded-xl text-xs font-bold shadow-sm transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      {loading ? "Processing..." : "Verify & Approve Documents (Dev)"}
-                    </button>
                   </div>
                 </div>
               ) : (

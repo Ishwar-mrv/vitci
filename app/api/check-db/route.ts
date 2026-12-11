@@ -1,35 +1,24 @@
 import { NextResponse } from "next/server";
-import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { requireAdmin } from "@/lib/require-admin";
 
 export async function GET() {
   try {
-    const supabase = await createServerSupabaseClient();
-    
+    const { supabase } = await requireAdmin();
+
     // Fetch a single record to inspect keys
-    const { data: record, error: recordError } = await supabase
+    const { data: record } = await supabase
       .from("admissions")
-      .select("*")
+      .select("id")
       .limit(1)
       .maybeSingle();
 
-    // Also run a test query to see if mother_name or category/cast columns exist
-    const { error: testError } = await supabase
-      .from("admissions")
-      .select("mother_name, category")
-      .limit(1);
-
-    const { error: castTestError } = await supabase
-      .from("admissions")
-      .select("cast")
-      .limit(1);
-
     return NextResponse.json({
-      recordColumns: record ? Object.keys(record) : null,
+      ok: true,
       hasRecord: !!record,
-      testMotherNameAndCategoryError: testError ? testError.message : "Success (Columns exist)",
-      testCastError: castTestError ? castTestError.message : "Success (Column exists)",
     });
-  } catch (e: any) {
-    return NextResponse.json({ error: e.message });
+  } catch (e: unknown) {
+    const msg = e instanceof Error ? e.message : "Unauthorized";
+    const status = msg === "Forbidden" ? 403 : 401;
+    return NextResponse.json({ error: msg }, { status });
   }
 }

@@ -1,6 +1,6 @@
 "use server";
 
-import { createPublicSupabaseClient } from "@/lib/supabase-server";
+import { createAdminSupabaseClient } from "@/lib/supabase-server";
 import { headers } from "next/headers";
 
 interface RateLimitEntry {
@@ -51,18 +51,19 @@ export async function getVerificationRecord(queryStr: string, dobStr?: string) {
     console.warn("Could not determine client IP for rate limiting:", headerErr);
   }
 
-  const sanitizedQuery = queryStr?.trim();
+  const rawQuery = queryStr?.trim() || "";
+  const sanitizedQuery = rawQuery.replace(/[^A-Za-z0-9/_-]/g, "");
   const sanitizedDob = dobStr?.trim();
 
   // 2. Server-side compulsory validation: both Query and DOB required
-  if (!sanitizedQuery || !sanitizedDob) {
+  if (!sanitizedQuery || !sanitizedDob || sanitizedQuery !== rawQuery) {
     return {
       error: "Both Certificate ID / Roll Number and Date of Birth are required to verify records.",
     };
   }
 
   try {
-    const supabase = createPublicSupabaseClient();
+    const supabase = createAdminSupabaseClient();
 
     // 3. Query matching student reference
     const { data, error } = await supabase

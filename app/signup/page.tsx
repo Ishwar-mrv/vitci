@@ -4,7 +4,7 @@ import { useState, Suspense, useRef, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AuthServices } from "@/lib/auth";
-import { sendOtpSms, checkAccountExists } from "@/features/auth/actions/auth";
+import { sendPhoneOtpSms, verifyPhoneOtpSms, checkAccountExists } from "@/features/auth/actions/auth";
 import {
   User,
   Mail,
@@ -44,7 +44,6 @@ function SignupForm() {
   // OTP States
   const [showOtpModal, setShowOtpModal] = useState(false);
   const [otpDigits, setOtpDigits] = useState(["", "", "", "", "", ""]);
-  const [generatedOtp, setGeneratedOtp] = useState("");
   const [otpError, setOtpError] = useState("");
   const [otpVerifying, setOtpVerifying] = useState(false);
   const [otpSending, setOtpSending] = useState(false);
@@ -100,14 +99,10 @@ function SignupForm() {
         return;
       }
 
-      const otp = Math.floor(100000 + Math.random() * 900000).toString();
-      console.log("--- REGISTRATION OTP (FOR TESTING):", otp);
-      setGeneratedOtp(otp);
-
-      const smsRes = await sendOtpSms(formData.phone, otp);
+      const smsRes = await sendPhoneOtpSms(formData.phone);
       if (!smsRes.success) {
         setError(
-          "Failed to send OTP. Please check your mobile number and try again."
+          smsRes.error || "Failed to send OTP. Please check your mobile number and try again."
         );
         return;
       }
@@ -131,9 +126,11 @@ function SignupForm() {
     setOtpSending(true);
     setOtpError("");
     try {
-      const otp = Math.floor(100000 + Math.random() * 900000).toString();
-      setGeneratedOtp(otp);
-      await sendOtpSms(formData.phone, otp);
+      const res = await sendPhoneOtpSms(formData.phone);
+      if (!res.success) {
+        setOtpError(res.error || "Failed to resend OTP. Please try again.");
+        return;
+      }
       setOtpDigits(["", "", "", "", "", ""]);
       setResendCooldown(60);
       setTimeout(() => otpRefs.current[0]?.focus(), 100);
@@ -193,13 +190,15 @@ function SignupForm() {
       return;
     }
 
-    if (enteredOtp !== generatedOtp) {
-      setOtpError("Incorrect OTP. Please check the code sent to your mobile.");
-      return;
-    }
-
     setOtpVerifying(true);
     setOtpError("");
+
+    const otpCheck = await verifyPhoneOtpSms(formData.phone, enteredOtp);
+    if (!otpCheck.success) {
+      setOtpVerifying(false);
+      setOtpError(otpCheck.error || "Incorrect OTP. Please check the code sent to your mobile.");
+      return;
+    }
 
     try {
       const { data, error: authError } = await AuthServices.signUp(

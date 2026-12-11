@@ -3,6 +3,9 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import fs from "fs";
 import path from "path";
+import { requireAdmin } from "@/lib/require-admin";
+
+const ALLOWED_IMAGE_EXTENSIONS = new Set(["jpg", "jpeg", "png", "webp", "avif"]);
 
 const galleryFilePath = path.join(process.cwd(), "features", "gallery", "data", "gallery.json");
 
@@ -19,16 +22,20 @@ export async function getImages() {
 }
 
 export async function uploadImage(formData: FormData) {
-  const title = formData.get("title") as string;
-  const file = formData.get("file") as File;
-
-  if (!title || !file || file.size === 0) {
-    return { error: "Title and image file are required." };
-  }
-
   try {
-    const ext = file.name.split(".").pop();
-    const fileName = `${Date.now()}.${ext}`;
+    await requireAdmin();
+    const title = formData.get("title") as string;
+    const file = formData.get("file") as File;
+
+    if (!title || !file || file.size === 0) {
+      return { error: "Title and image file are required." };
+    }
+
+    const rawExt = (file.name.split(".").pop() || "").toLowerCase();
+    if (!ALLOWED_IMAGE_EXTENSIONS.has(rawExt)) {
+      return { error: "Unsupported image format." };
+    }
+    const fileName = `${Date.now()}.${rawExt}`;
     const filePath = path.join(process.cwd(), "public", "gallery", fileName);
 
     // Save the image file
@@ -64,6 +71,7 @@ export async function uploadImage(formData: FormData) {
 
 export async function deleteImage(id: string, imageUrl: string) {
   try {
+    await requireAdmin();
     // Read existing JSON
     let gallery: any[] = [];
     if (fs.existsSync(galleryFilePath)) {

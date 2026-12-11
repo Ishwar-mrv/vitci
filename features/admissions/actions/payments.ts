@@ -1,23 +1,37 @@
 "use server";
 
+import crypto from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { createServerSupabaseClient } from "@/lib/supabase-server";
+import { requireAdmin, requireAuthenticatedUser } from "@/lib/require-admin";
+import { createAdminSupabaseClient } from "@/lib/supabase-server";
 
-export async function initiatePayment(admissionId: string, amount: number) {
+export async function initiatePayment(admissionId: string, _clientAmount?: number) {
   try {
-    const supabase = await createServerSupabaseClient();
+    const { supabase, user, profile } = await requireAuthenticatedUser();
+    const isAdmin = profile?.role === "admin";
 
-    // Check if there is an active session
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const { data: admission, error: admError } = await supabase
+      .from("admissions")
+      .select("id, user_id, document_verified")
+      .eq("id", admissionId)
+      .single();
 
-    if (!user) {
+    if (admError || !admission) {
+      return { error: "Admission record not found." };
+    }
+
+    if (!isAdmin && admission.user_id !== user.id) {
       return { error: "Unauthorized access" };
     }
 
+    if (!admission.document_verified && !isAdmin) {
+      return { error: "Documents must be verified by an administrator before fee checkout." };
+    }
+
+    const adminClient = createAdminSupabaseClient();
+
     // Check if payment already completed
-    const { data: existingPayment } = await supabase
+    const { data: existingPayment } = await adminClient
       .from("admission_payments")
       .select("id")
       .eq("admission_id", admissionId)
@@ -28,16 +42,21 @@ export async function initiatePayment(admissionId: string, amount: number) {
       return { error: "Payment already completed for this admission" };
     }
 
-    // Insert pending or auto-completed payment
-    const isFree = amount === 0;
-    const { data: payment, error } = await supabase
+    // Fixed online admission fee is computed server-side (never trust client-supplied amount)
+    const serverAmount = 0;
+    const isFree = serverAmount === 0;
+    const txId = isFree
+      ? `FREE-${crypto.randomBytes(5).toString("hex").toUpperCase()}`
+      : null;
+
+    const { data: payment, error } = await adminClient
       .from("admission_payments")
       .insert({
         admission_id: admissionId,
-        amount,
+        amount: serverAmount,
         status: isFree ? "completed" : "pending",
         payment_method: isFree ? "Free" : "SMEPay",
-        transaction_id: isFree ? `FREE-${Math.random().toString(36).substring(2, 11).toUpperCase()}` : null,
+        transaction_id: txId,
       })
       .select()
       .single();
@@ -53,20 +72,23 @@ export async function initiatePayment(admissionId: string, amount: number) {
     }
 
     return { success: true, redirectUrl: `/payment/gateway/${payment.id}` };
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.error("Payment initiation error:", e);
-    return { error: e.message || "Failed to initiate payment" };
+    return { error: e instanceof Error ? e.message : "Failed to initiate payment" };
   }
 }
 
 export async function processPaymentSimulation(paymentId: string, success: boolean) {
   try {
-    const supabase = await createServerSupabaseClient();
+    await requireAdmin();
+    const adminClient = createAdminSupabaseClient();
 
     const status = success ? "completed" : "failed";
-    const transactionId = success ? `TXN-${Math.random().toString(36).substring(2, 11).toUpperCase()}` : null;
+    const transactionId = success
+      ? `TXN-${crypto.randomBytes(5).toString("hex").toUpperCase()}`
+      : null;
 
-    const { data: payment, error } = await supabase
+    const { data: payment, error } = await adminClient
       .from("admission_payments")
       .update({
         status,
@@ -83,8 +105,8 @@ export async function processPaymentSimulation(paymentId: string, success: boole
 
     revalidatePath("/dashboard");
     return { success: true, payment };
-  } catch (e: any) {
+  } catch (e: unknown) {
     console.error("Payment simulation error:", e);
-    return { error: e.message || "Failed to complete payment simulation" };
+    return { error: e instanceof Error ? e.message : "Failed to complete payment simulation" };
   }
 }

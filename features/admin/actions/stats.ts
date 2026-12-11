@@ -3,11 +3,13 @@
 import fs from "fs";
 import path from "path";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { requireAdmin } from "@/lib/require-admin";
 
 const statsFilePath = path.join(process.cwd(), "features", "admin", "data", "stats.json");
 
 export async function updateStats(formData: FormData) {
   try {
+    await requireAdmin();
     const expert_mentors = formData.get("expert_mentors") as string;
     const students_trained = formData.get("students_trained") as string;
     const practical_learning = formData.get("practical_learning") as string;

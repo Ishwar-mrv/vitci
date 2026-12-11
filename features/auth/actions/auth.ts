@@ -1,10 +1,46 @@
 "use server";
 
-import { createServerSupabaseClient } from "@/lib/supabase-server";
+import crypto from "node:crypto";
+import { cookies } from "next/headers";
+import { createAdminSupabaseClient, createServerSupabaseClient } from "@/lib/supabase-server";
 import { redirect } from "next/navigation";
+import {
+  generateSixDigitOtp,
+  getClientIp,
+  getHmacSecret,
+  getTextBeeConfig,
+  isRateLimited,
+  requireAuthenticatedUser,
+} from "@/lib/require-admin";
 
-const TEXTBEE_DEVICE_ID = process.env.TEXTBEE_DEVICE_ID || "6a4ccfef9317f40a16f2e151";
-const TEXTBEE_API_KEY = process.env.TEXTBEE_API_KEY || "edaf6794-b331-4913-8370-0ec81f8d6df5";
+const OTP_COOKIE_NAME = "vit_phone_otp";
+
+function signOtpToken(payload: { phone: string; otpHash: string; exp: number; attempts: number }): string {
+  const secret = getHmacSecret();
+  const data = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const sig = crypto.createHmac("sha256", secret).update(data).digest("base64url");
+  return `${data}.${sig}`;
+}
+
+function verifyOtpToken(
+  token: string
+): { phone: string; otpHash: string; exp: number; attempts: number } | null {
+  try {
+    const [data, sig] = token.split(".");
+    if (!data || !sig) return null;
+    const expectedSig = crypto.createHmac("sha256", getHmacSecret()).update(data).digest("base64url");
+    const sigBuf = Buffer.from(sig, "utf8");
+    const expBuf = Buffer.from(expectedSig, "utf8");
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+      return null;
+    }
+    const parsed = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
+    if (!parsed?.phone || !parsed?.otpHash || typeof parsed?.exp !== "number") return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 
 export async function signOut() {
   const supabase = await createServerSupabaseClient();
@@ -12,27 +48,22 @@ export async function signOut() {
   redirect("/");
 }
 
-// ✅ Check if email or phone already exists before signup
-export async function checkAccountExists(email: string, phone: string) {
+// ✅ Check if phone already exists before signup (rate-limited)
+export async function checkAccountExists(_email: string, phone: string) {
   try {
-    const supabase = await createServerSupabaseClient();
-
-    // Check email in auth.users via admin API
-    const { data: usersData } = await supabase.auth.admin.listUsers();
-    const emailExists = usersData?.users?.some(
-      (u) => u.email?.toLowerCase() === email.trim().toLowerCase()
-    );
-
-    if (emailExists) {
-      return { exists: true, field: "email", message: "This email is already registered. Please log in." };
+    const ip = await getClientIp();
+    if (isRateLimited(`acct-check:ip:${ip}`, 15, 10 * 60 * 1000)) {
+      return { exists: false };
     }
+
+    const adminClient = createAdminSupabaseClient();
 
     // Check phone in profiles table
     const sanitizedPhone = phone.trim().replace(/\D/g, "");
     if (sanitizedPhone.length === 10) {
-      const { data: profileWithPhone } = await supabase
+      const { data: profileWithPhone } = await adminClient
         .from("profiles")
-        .select("id, full_name")
+        .select("id")
         .eq("phone", sanitizedPhone)
         .maybeSingle();
 
@@ -56,10 +87,23 @@ export async function sendPasswordResetOTP(phone: string) {
     return { error: "Please enter a valid 10-digit mobile number." };
   }
 
-  const supabase = await createServerSupabaseClient();
+  const ip = await getClientIp();
+  if (
+    isRateLimited(`pwd-reset-send:ip:${ip}`, 5, 10 * 60 * 1000) ||
+    isRateLimited(`pwd-reset-send:phone:${sanitizedPhone}`, 3, 10 * 60 * 1000)
+  ) {
+    return { error: "Too many OTP requests. Please wait a few minutes before retrying." };
+  }
+
+  const textBee = getTextBeeConfig();
+  if (!textBee) {
+    return { error: "SMS gateway is not configured." };
+  }
+
+  const adminClient = createAdminSupabaseClient();
 
   // 1. Verify if the phone number exists in admissions
-  const { data: admission, error: fetchError } = await supabase
+  const { data: admission, error: fetchError } = await adminClient
     .from("admissions")
     .select("email")
     .eq("phone", sanitizedPhone)
@@ -71,18 +115,17 @@ export async function sendPasswordResetOTP(phone: string) {
 
   const email = admission[0].email;
 
-  // 2. Generate a 6-digit numeric OTP
-  const otp = Math.floor(100000 + Math.random() * 900000).toString();
-  console.log("--- PASSWORD RESET OTP (FOR TESTING) for", sanitizedPhone, ":", otp);
+  // 2. Generate a 6-digit numeric OTP using CSPRNG
+  const otp = generateSixDigitOtp();
   const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString(); // 10 minutes
 
   // 3. Save OTP in the database (clear old ones first)
-  await supabase
+  await adminClient
     .from("password_reset_otps")
     .delete()
     .eq("phone", sanitizedPhone);
 
-  const { error: insertError } = await supabase
+  const { error: insertError } = await adminClient
     .from("password_reset_otps")
     .insert([
       {
@@ -100,12 +143,12 @@ export async function sendPasswordResetOTP(phone: string) {
 
   // 4. Send SMS via TextBee API
   try {
-    const textBeeUrl = `https://api.textbee.dev/api/v1/gateway/devices/${TEXTBEE_DEVICE_ID}/send-sms`;
+    const textBeeUrl = `https://api.textbee.dev/api/v1/gateway/devices/${textBee.deviceId}/send-sms`;
     const response = await fetch(textBeeUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-api-key": TEXTBEE_API_KEY,
+        "x-api-key": textBee.apiKey,
       },
       body: JSON.stringify({
         recipients: [`+91${sanitizedPhone}`],
@@ -147,6 +190,14 @@ export async function verifyOTPAndResetPassword(
     return { error: "Password must be at least 8 characters long." };
   }
 
+  const ip = await getClientIp();
+  if (
+    isRateLimited(`pwd-reset-verify:ip:${ip}`, 10, 10 * 60 * 1000) ||
+    isRateLimited(`pwd-reset-verify:phone:${sanitizedPhone}`, 5, 10 * 60 * 1000)
+  ) {
+    return { error: "Too many failed attempts. Please request a new OTP." };
+  }
+
   const supabase = await createServerSupabaseClient();
 
   // Call the secure Postgres RPC function
@@ -182,6 +233,14 @@ export async function verifyOTP(phone: string, otp: string) {
 
   if (sanitizedOtp.length !== 6) {
     return { error: "OTP must be exactly 6 digits." };
+  }
+
+  const ip = await getClientIp();
+  if (
+    isRateLimited(`pwd-reset-verify:ip:${ip}`, 10, 10 * 60 * 1000) ||
+    isRateLimited(`pwd-reset-verify:phone:${sanitizedPhone}`, 5, 10 * 60 * 1000)
+  ) {
+    return { error: "Too many failed attempts. Please request a new OTP." };
   }
 
   const supabase = await createServerSupabaseClient();
@@ -363,24 +422,49 @@ export async function updateUserProfile(profileData: {
 }
 
 
-// 📱 Send OTP to student mobile via TextBee SMS Gateway
-export async function sendOtpSms(phone: string, otp: string) {
+// 📱 Server-generated Phone OTP via TextBee SMS Gateway (stored in HMAC-signed HttpOnly cookie)
+export async function sendPhoneOtpSms(phone: string) {
   const sanitizedPhone = phone.trim().replace(/\D/g, "");
   if (sanitizedPhone.length !== 10) {
     return { success: false, error: "Please enter a valid 10-digit mobile number." };
   }
 
+  const ip = await getClientIp();
+  if (
+    isRateLimited(`phone-otp:ip:${ip}`, 6, 10 * 60 * 1000) ||
+    isRateLimited(`phone-otp:phone:${sanitizedPhone}`, 3, 10 * 60 * 1000)
+  ) {
+    return { success: false, error: "Too many OTP requests. Please try again after a few minutes." };
+  }
+
+  const textBee = getTextBeeConfig();
+  if (!textBee) {
+    return { success: false, error: "SMS gateway is not configured." };
+  }
+
   try {
-    const textBeeUrl = `https://api.textbee.dev/api/v1/gateway/devices/${TEXTBEE_DEVICE_ID}/send-sms`;
+    const otp = generateSixDigitOtp();
+    const otpHash = crypto
+      .createHmac("sha256", getHmacSecret())
+      .update(`${sanitizedPhone}:${otp}`)
+      .digest("hex");
+    const token = signOtpToken({
+      phone: sanitizedPhone,
+      otpHash,
+      exp: Date.now() + 10 * 60 * 1000,
+      attempts: 0,
+    });
+
+    const textBeeUrl = `https://api.textbee.dev/api/v1/gateway/devices/${textBee.deviceId}/send-sms`;
     const response = await fetch(textBeeUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-api-key": TEXTBEE_API_KEY,
+        "x-api-key": textBee.apiKey,
       },
       body: JSON.stringify({
         recipients: [`+91${sanitizedPhone}`],
-        message: `Vision IT Computer Institute: Your OTP for registration is ${otp}. Valid for 10 minutes. Do not share with anyone.`,
+        message: `Vision IT Computer Institute: Your OTP for verification is ${otp}. Valid for 10 minutes. Do not share with anyone.`,
       }),
     });
 
@@ -390,6 +474,15 @@ export async function sendOtpSms(phone: string, otp: string) {
       return { success: false, error: "Failed to send SMS OTP via TextBee." };
     }
 
+    const cookieStore = await cookies();
+    cookieStore.set(OTP_COOKIE_NAME, token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 10,
+      path: "/",
+    });
+
     return { success: true };
   } catch (err: any) {
     console.error("SMS sending exception:", err);
@@ -397,25 +490,106 @@ export async function sendOtpSms(phone: string, otp: string) {
   }
 }
 
-// 📱 Send Registration Number to student mobile via TextBee SMS Gateway
-export async function sendRegistrationSms(phone: string, studentName: string, regNumber: string) {
+export async function verifyPhoneOtpSms(phone: string, code: string) {
+  const sanitizedPhone = phone.trim().replace(/\D/g, "");
+  const sanitizedCode = code.trim();
+  if (sanitizedPhone.length !== 10 || sanitizedCode.length !== 6) {
+    return { success: false, error: "Invalid phone number or OTP." };
+  }
+
+  const cookieStore = await cookies();
+  const raw = cookieStore.get(OTP_COOKIE_NAME)?.value;
+  if (!raw) {
+    return { success: false, error: "OTP session expired. Please request a new OTP." };
+  }
+
+  const payload = verifyOtpToken(raw);
+  if (!payload || payload.phone !== sanitizedPhone || Date.now() > payload.exp) {
+    cookieStore.delete(OTP_COOKIE_NAME);
+    return { success: false, error: "OTP expired or invalid. Please request a new OTP." };
+  }
+
+  if (payload.attempts >= 5) {
+    cookieStore.delete(OTP_COOKIE_NAME);
+    return { success: false, error: "Too many failed attempts. Please request a new OTP." };
+  }
+
+  const expectedHash = crypto
+    .createHmac("sha256", getHmacSecret())
+    .update(`${sanitizedPhone}:${sanitizedCode}`)
+    .digest("hex");
+  const actualBuf = Buffer.from(payload.otpHash, "utf8");
+  const expectedBuf = Buffer.from(expectedHash, "utf8");
+
+  if (actualBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(actualBuf, expectedBuf)) {
+    const nextToken = signOtpToken({
+      ...payload,
+      attempts: payload.attempts + 1,
+    });
+    cookieStore.set(OTP_COOKIE_NAME, nextToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: Math.max(1, Math.floor((payload.exp - Date.now()) / 1000)),
+      path: "/",
+    });
+    return { success: false, error: "Incorrect OTP. Please check the code sent to your mobile." };
+  }
+
+  cookieStore.delete(OTP_COOKIE_NAME);
+  return { success: true };
+}
+
+// 📱 Send Registration Number to authenticated student's verified profile phone via TextBee
+export async function sendRegistrationSms(phone: string, _studentName?: string, _regNumber?: string) {
   const sanitizedPhone = phone.trim().replace(/\D/g, "");
   if (sanitizedPhone.length !== 10) {
     return { success: false, error: "Please enter a valid 10-digit mobile number." };
   }
 
+  let authCtx;
   try {
-    const textBeeUrl = `https://api.textbee.dev/api/v1/gateway/devices/${TEXTBEE_DEVICE_ID}/send-sms`;
-    const message = `Dear ${studentName}, your Student Profile is successfully verified. Your Registration Number is ${regNumber}. Thank you, Vision IT Computer Institute.`;
+    authCtx = await requireAuthenticatedUser();
+  } catch {
+    return { success: false, error: "Unauthorized" };
+  }
+
+  if (isRateLimited(`reg-sms:user:${authCtx.user.id}`, 3, 15 * 60 * 1000)) {
+    return { success: false, error: "SMS rate limit exceeded." };
+  }
+
+  const textBee = getTextBeeConfig();
+  if (!textBee) {
+    return { success: false, error: "SMS gateway is not configured." };
+  }
+
+  const { data: profile } = await authCtx.supabase
+    .from("profiles")
+    .select("full_name, roll_number, phone")
+    .eq("id", authCtx.user.id)
+    .single();
+
+  if (!profile?.roll_number) {
+    return { success: false, error: "Registration number not found on profile." };
+  }
+
+  const targetPhone = (profile.phone || sanitizedPhone).replace(/\D/g, "").slice(-10);
+  if (targetPhone.length !== 10) {
+    return { success: false, error: "Invalid profile mobile number." };
+  }
+
+  try {
+    const textBeeUrl = `https://api.textbee.dev/api/v1/gateway/devices/${textBee.deviceId}/send-sms`;
+    const message = `Dear ${profile.full_name || "Student"}, your Student Profile is successfully verified. Your Registration Number is ${profile.roll_number}. Thank you, Vision IT Computer Institute.`;
 
     const response = await fetch(textBeeUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-api-key": TEXTBEE_API_KEY,
+        "x-api-key": textBee.apiKey,
       },
       body: JSON.stringify({
-        recipients: [`+91${sanitizedPhone}`],
+        recipients: [`+91${targetPhone}`],
         message: message,
       }),
     });
@@ -455,9 +629,10 @@ export async function syncProfileFromStudent() {
       return { success: true, profile };
     }
 
-    // 2. Search student in students table
+    // 2. Search student in students table via admin client after session verification
+    const adminClient = createAdminSupabaseClient();
     const emailToSearch = user.email.trim().toLowerCase();
-    const { data: student } = await supabase
+    const { data: student } = await adminClient
       .from("students")
       .select("*")
       .ilike("email", emailToSearch)

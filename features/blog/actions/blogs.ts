@@ -3,11 +3,13 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import fs from "fs";
 import path from "path";
+import { requireAdmin } from "@/lib/require-admin";
 
 const blogsFilePath = path.join(process.cwd(), "features", "blog", "data", "blogs.json");
 
 export async function saveBlog(formData: any) {
   try {
+    await requireAdmin();
     let blogs: any[] = [];
     if (fs.existsSync(blogsFilePath)) {
       blogs = JSON.parse(fs.readFileSync(blogsFilePath, "utf-8"));
@@ -42,6 +44,7 @@ export async function saveBlog(formData: any) {
 
 export async function deleteBlog(id: string) {
   try {
+    await requireAdmin();
     let blogs: any[] = [];
     if (fs.existsSync(blogsFilePath)) {
       blogs = JSON.parse(fs.readFileSync(blogsFilePath, "utf-8"));
