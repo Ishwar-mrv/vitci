@@ -27,10 +27,10 @@ export const metadata: Metadata = {
     default: "Computer Institute in Pratappur | Vision IT",
     template: "%s | Vision IT",
   },
-  description: "Vision IT Computer Institute, Pratappur (Surajpur). Offline BCC, DCA, ADCA and PGDCA courses with 70% practical lab training. Call 8103170595.",
+  description: "Vision IT Computer Institute, Pratappur (Surajpur). Agentic AI, Web Development, BCC, DCA, ADCA and PGDCA courses. Call 8103170595.",
   openGraph: {
     title: "Computer Institute in Pratappur | Vision IT",
-    description: "Vision IT Computer Institute, Pratappur (Surajpur). Offline BCC, DCA, ADCA and PGDCA courses with 70% practical lab training. Call 8103170595.",
+    description: "Vision IT Computer Institute, Pratappur (Surajpur). Agentic AI, Web Development, BCC, DCA, ADCA and PGDCA courses. Call 8103170595.",
     url: "https://www.visionitinstitute.com",
     siteName: "Vision IT Computer Institute",
     locale: "en_IN",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Computer Institute in Pratappur | Vision IT",
-    description: "Vision IT Computer Institute, Pratappur (Surajpur). Offline BCC, DCA, ADCA and PGDCA courses with 70% practical lab training. Call 8103170595.",
+    description: "Vision IT Computer Institute, Pratappur (Surajpur). Agentic AI, Web Development, BCC, DCA, ADCA and PGDCA courses. Call 8103170595.",
     images: ["/opengraph-image"],
   },
   icons: {

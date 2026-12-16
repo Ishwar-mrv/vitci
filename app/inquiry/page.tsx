@@ -8,13 +8,13 @@ import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo"
 
 export const metadata: Metadata = {
   title: "Apply for Course Admission",
-  description: "Apply for BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition at Vision IT Computer Institute, Pratappur.",
+  description: "Apply for Agentic AI, Web Development, BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition at Vision IT Computer Institute, Pratappur.",
   alternates: {
     canonical: "/inquiry",
   },
   ...buildSocialMetadata({
     title: "Apply for Course Admission",
-    description: "Apply for BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition at Vision IT Computer Institute, Pratappur.",
+    description: "Apply for Agentic AI, Web Development, BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition at Vision IT Computer Institute, Pratappur.",
     url: `${SITE_URL}/inquiry`,
   }),
 };

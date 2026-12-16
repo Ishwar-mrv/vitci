@@ -53,7 +53,7 @@ export default function GeetaFacultyPage() {
     },
     {
       q: "What kind of computer training is offered by the institute?",
-      a: "Vision IT offers offline computer courses with practical lab sessions, including BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition.",
+      a: "Vision IT offers offline computer courses including Agentic AI, Web Development, BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition.",
     },
   ];
 

@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 
 import { Button } from "@/components/ui/Button";
 import { submitAdmission } from "@/features/admissions/actions/admissions";
+import { AGENTIC_AI_COURSE_ID, WEB_DEVELOPMENT_COURSE_ID } from "@/features/courses/constants";
 
 type Course = {
   id: string;
@@ -152,6 +153,8 @@ export default function AdmissionForm({
     "f9004121-1274-4b57-8179-ccc8365864b9", // Post Graduate Diploma in Computer Applications (PGDCA)
     "tally-prime-gst",
     "school-tuition",
+    WEB_DEVELOPMENT_COURSE_ID,
+    AGENTIC_AI_COURSE_ID,
   ];
 
   const courseDisplayName = (title: string) => {
@@ -163,6 +166,8 @@ export default function AdmissionForm({
     if (t.includes("post graduate")) return "Post Graduate Diploma in Computer Applications (PGDCA)";
     if (t.includes("tally")) return "Tally Prime with GST (3 Months)";
     if (t.includes("school")) return "School Computer Tuition (Class 6th–11th)";
+    if (t.includes("web development")) return "Web Development Course";
+    if (t.includes("agentic ai")) return "Agentic AI Course";
     return title;
   };
 
@@ -170,6 +175,8 @@ export default function AdmissionForm({
     { id: "mdca", title: "Master Diploma in Computer Applications (MDCA)" },
     { id: "tally-prime-gst", title: "Tally Prime with GST (3 Months)" },
     { id: "school-tuition", title: "School Computer Tuition (Class 6th–11th)" },
+    { id: WEB_DEVELOPMENT_COURSE_ID, title: "Web Development Course" },
+    { id: AGENTIC_AI_COURSE_ID, title: "Agentic AI Course" },
   ];
 
   const fallbackCourses: Course[] = [
@@ -180,6 +187,8 @@ export default function AdmissionForm({
     { id: "f9004121-1274-4b57-8179-ccc8365864b9", title: "Post Graduate Diploma in Computer Applications (PGDCA)" },
     { id: "tally-prime-gst", title: "Tally Prime with GST (3 Months)" },
     { id: "school-tuition", title: "School Computer Tuition (Class 6th–11th)" },
+    { id: WEB_DEVELOPMENT_COURSE_ID, title: "Web Development Course" },
+    { id: AGENTIC_AI_COURSE_ID, title: "Agentic AI Course" },
   ];
 
   const mappedCourses = courses

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#172334"/>
+  <circle cx="1050" cy="85" r="220" fill="#28465A" opacity=".6"/>
+  <circle cx="155" cy="710" r="250" fill="#234457" opacity=".7"/>
+  <rect x="176" y="126" width="848" height="500" rx="26" fill="#F7F9FC"/>
+  <path d="M176 154C176 138.536 188.536 126 204 126H996C1011.46 126 1024 138.536 1024 154V200H176V154Z" fill="#E8EDF3"/>
+  <circle cx="215" cy="164" r="8" fill="#E46D65"/>
+  <circle cx="243" cy="164" r="8" fill="#E2B858"/>
+  <circle cx="271" cy="164" r="8" fill="#60A87A"/>
+  <rect x="258" y="258" width="208" height="148" rx="18" fill="#E9F1F4" stroke="#B8C9D1" stroke-width="2"/>
+  <circle cx="362" cy="314" r="28" fill="#316C73"/>
+  <path d="M350 314H374M362 302V326" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  <rect x="290" y="360" width="144" height="12" rx="6" fill="#6F8996"/>
+  <rect x="496" y="258" width="208" height="148" rx="18" fill="#EEF2F8" stroke="#C1CAD9" stroke-width="2"/>
+  <rect x="578" y="286" width="44" height="44" rx="12" fill="#546B92"/>
+  <path d="M588 308L597 317L613 299" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="528" y="360" width="144" height="12" rx="6" fill="#8190A9"/>
+  <rect x="734" y="258" width="208" height="148" rx="18" fill="#F4F0E7" stroke="#D7C8A8" stroke-width="2"/>
+  <path d="M838 286L872 319H852V342H824V319H804L838 286Z" fill="#A9874E"/>
+  <rect x="766" y="360" width="144" height="12" rx="6" fill="#A69A7D"/>
+  <path d="M466 332H496M704 332H734" stroke="#466879" stroke-width="5" stroke-linecap="round"/>
+  <path d="M484 322L496 332L484 342M722 322L734 332L722 342" stroke="#466879" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="370" y="466" width="460" height="68" rx="18" fill="#EAF0F2"/>
+  <circle cx="410" cy="500" r="12" fill="#316C73"/>
+  <rect x="440" y="492" width="166" height="16" rx="8" fill="#718B97"/>
+  <rect x="638" y="492" width="148" height="16" rx="8" fill="#B7C4CB"/>
+  <text x="600" y="584" text-anchor="middle" fill="#344454" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="600">AGENTIC AI</text>
+</svg>

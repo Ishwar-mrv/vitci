@@ -35,10 +35,19 @@ export interface CourseData {
   about: string;
   fee: {
     total: string;
-    admission: string;
-    tuition: string;
-    exam: string;
+    admission?: string;
+    tuition?: string;
+    exam?: string;
   };
+  feeNote?: string;
+  certificateOffered?: boolean;
+  careerSupportOffered?: boolean;
+  installmentsAvailable?: boolean;
+  studyMaterialIncluded?: boolean;
+  classroomHighlightTitle?: string;
+  classroomHighlightDescription?: string;
+  practicalTrainingTitle?: string;
+  practicalTrainingDescription?: string;
   skills: string[];
   curriculum: {
     title: string;
@@ -57,6 +66,9 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
   const [copied, setCopied] = useState(false);
 
   const isSchoolTuition = course.courseId === "school-tuition";
+  const certificateOffered = course.certificateOffered ?? !isSchoolTuition;
+  const careerSupportOffered = course.careerSupportOffered ?? !isSchoolTuition;
+  const hasFeeBreakdown = Boolean(course.fee.admission || course.fee.tuition || course.fee.exam);
 
   const handleShare = async () => {
     try {
@@ -96,13 +108,17 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
 
   const highlights = [
     {
-      title: "Offline Classroom",
-      desc: "In-person learning with personal attention and direct guidance from teachers.",
+      title: course.classroomHighlightTitle ?? "Offline Classroom",
+      desc:
+        course.classroomHighlightDescription ??
+        "In-person learning with personal attention and direct guidance from teachers.",
       icon: Users,
     },
     {
-      title: "70% Practical Training",
-      desc: "Dedicated daily hands-on practice in our computer lab on every module.",
+      title: course.practicalTrainingTitle ?? "70% Practical Training",
+      desc:
+        course.practicalTrainingDescription ??
+        "Dedicated daily hands-on practice in our computer lab on every module.",
       icon: Laptop,
     },
     ...(isSchoolTuition
@@ -119,16 +135,16 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
           },
         ]
       : [
-          {
+          ...(careerSupportOffered ? [{
             title: "Resume & Interview Prep",
             desc: "Guidance on resume building, interview practice, and workplace readiness.",
             icon: Briefcase,
-          },
-          {
+          }] : []),
+          ...(certificateOffered ? [{
             title: "Certificate by Drishti",
             desc: "Course completion certificate issued by Drishti Computer Education.",
             icon: ShieldCheck,
-          },
+          }] : []),
         ]),
   ];
 
@@ -312,24 +328,26 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
           )}
 
           {/* Where These Skills Help */}
-          <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-5">
-            <h2 className="text-lg sm:text-xl font-normal text-slate-950 tracking-tight">
-              Where These Skills Help
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {course.careers.map((c, idx) => (
-                <div
-                  key={idx}
-                  className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-center font-normal text-xs sm:text-sm text-slate-950"
-                >
-                  {c}
-                </div>
-              ))}
-            </div>
-          </section>
+          {course.careers.length > 0 && (
+            <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-5">
+              <h2 className="text-lg sm:text-xl font-normal text-slate-950 tracking-tight">
+                Where These Skills Help
+              </h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {course.careers.map((c, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-center font-normal text-xs sm:text-sm text-slate-950"
+                  >
+                    {c}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Drishti Certificate Disclaimer (Omit for School Tuition until confirmed) */}
-          {!isSchoolTuition && (
+          {certificateOffered && (
             <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/60 text-xs text-amber-950 leading-relaxed font-normal italic">
               *Note: Certificate is issued by Drishti Computer Education. Vision IT is an authorized franchise partner (Branch Code DCE/25/041). Please check with the employer or institution where you plan to use it.
             </div>
@@ -347,30 +365,39 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
                 {course.fee.total}
               </div>
               <p className="text-xs text-slate-600 mt-1 italic font-normal">
-                {isSchoolTuition
-                  ? "*Note: Monthly recurring fee, pay month-by-month"
-                  : "*Note: Includes Admission, Tuition & Exam fees"}
+                {course.feeNote ??
+                  (isSchoolTuition
+                    ? "*Note: Monthly recurring fee, pay month-by-month"
+                    : "*Note: Includes Admission, Tuition & Exam fees")}
               </p>
             </div>
 
             {/* Fee Breakdown */}
-            <div className="space-y-2 pt-4 border-t border-slate-100 text-xs sm:text-sm">
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-950 font-normal">Admission Fee</span>
-                <span className="font-normal text-slate-950">{course.fee.admission}</span>
+            {hasFeeBreakdown && (
+              <div className="space-y-2 pt-4 border-t border-slate-100 text-xs sm:text-sm">
+                {course.fee.admission && (
+                  <div className="flex justify-between py-1.5 border-b border-slate-100">
+                    <span className="text-slate-950 font-normal">Admission Fee</span>
+                    <span className="font-normal text-slate-950">{course.fee.admission}</span>
+                  </div>
+                )}
+                {course.fee.tuition && (
+                  <div className="flex justify-between py-1.5 border-b border-slate-100">
+                    <span className="text-slate-950 font-normal">Tuition Fee</span>
+                    <span className="font-normal text-slate-950">{course.fee.tuition}</span>
+                  </div>
+                )}
+                {course.fee.exam && (
+                  <div className="flex justify-between py-1.5 border-b border-slate-100">
+                    <span className="text-slate-950 font-normal">Exam Fee</span>
+                    <span className="font-normal text-slate-950">{course.fee.exam}</span>
+                  </div>
+                )}
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-950 font-normal">Tuition Fee</span>
-                <span className="font-normal text-slate-950">{course.fee.tuition}</span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-950 font-normal">Exam Fee</span>
-                <span className="font-normal text-slate-950">{course.fee.exam}</span>
-              </div>
-            </div>
+            )}
 
             {/* Installment Note (Omit for School Tuition) */}
-            {!isSchoolTuition && (
+            {!isSchoolTuition && course.installmentsAvailable !== false && (
               <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-xl text-xs text-blue-950 font-normal italic">
                 *Note: Installment Option Available — For fee details and flexible installment plans, please call:{" "}
                 <a href="tel:+918103170595" className="not-italic text-blue-700 underline block mt-1">
@@ -391,16 +418,20 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
                   <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   <span>Hands-on lab practice</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Study material</span>
-                </li>
-                {!isSchoolTuition && (
+                {course.studyMaterialIncluded !== false && (
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Study material</span>
+                  </li>
+                )}
+                {careerSupportOffered && (
+                  <li className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>Resume & interview preparation</span>
+                  </li>
+                )}
+                {certificateOffered && (
                   <>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Resume & interview preparation</span>
-                    </li>
                     <li className="flex items-center gap-2">
                       <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                       <span>Certificate by Drishti Computer Education</span>

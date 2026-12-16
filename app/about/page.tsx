@@ -83,11 +83,11 @@ export default function AboutPage() {
   const faqs = [
     {
       q: "Which courses are available at Vision IT?",
-      a: "We offer BCC (3 months), DCA (12 months), ADCA (12 months), PGDCA (12 months), Tally Prime with GST (3 months), and School Computer Tuition for Class 6th to 11th. All classes are offline with 70% practical lab training.",
+      a: "We offer Agentic AI (4 months), Web Development (6 months), BCC (3 months), DCA (12 months), ADCA (12 months), PGDCA (12 months), Tally Prime with GST (3 months), and School Computer Tuition for Class 6th to 11th. Classes are offline.",
     },
     {
       q: "What are the fees? Can I pay in installments?",
-      a: "BCC is ₹2,999, DCA is ₹13,999, ADCA is ₹14,999, PGDCA is ₹16,999, Tally Prime with GST is ₹4,499, and School Tuition is ₹599/month. Fees include admission, tuition, and exam fees. Installment options are available—call +91 81031 70595 for details.",
+      a: "Agentic AI is ₹8,999 total and Web Development is ₹9,499 total; contact us to confirm each course's fee breakdown. BCC is ₹2,999, DCA is ₹13,999, ADCA is ₹14,999, PGDCA is ₹16,999, Tally Prime with GST is ₹4,499, and School Tuition is ₹599/month. Other course fees include admission, tuition, and exam fees. Call +91 81031 70595 for details.",
     },
     {
       q: "Who issues the certificate?",

@@ -23,6 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/courses/pgdca", priority: 0.9, changeFrequency: "monthly" },
     { path: "/courses/tally", priority: 0.9, changeFrequency: "monthly" },
     { path: "/courses/school-tuition", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/courses/web-development", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/courses/agentic-ai", priority: 0.9, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/faculty", priority: 0.8, changeFrequency: "monthly" },
     { path: "/faculty/ishwar-singh", priority: 0.7, changeFrequency: "monthly" },

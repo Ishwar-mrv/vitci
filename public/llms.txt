@@ -16,6 +16,8 @@
 ## Courses & Fee Structure (INR)
 All diploma fees include admission, tuition, and exam fees; installment options are available.
 
+- [Web Development Course](https://www.visionitinstitute.com/courses/web-development): 6 Months · Total Fee ₹9,499 · Frontend topics: HTML, CSS, JavaScript, and responsive design · Beginner-friendly; no prior coding experience required · Fee breakdown and payment options: contact the institute
+- [Agentic AI Course](https://www.visionitinstitute.com/courses/agentic-ai): 4 Months · Total Fee ₹8,999 · Agentic AI fundamentals, agents and tool use, workflows and automation, evaluation, and safety · Contact the institute to confirm eligibility and fee breakdown
 - [Basic Computer Course (BCC)](https://www.visionitinstitute.com/courses/bcc): 3 Months · Total Fee ₹2,999 (Admission ₹500 + Tuition ₹2,000 + Exam ₹499) · Eligibility: 8th Pass
 - [Diploma in Computer Applications (DCA)](https://www.visionitinstitute.com/courses/dca): 12 Months · Total Fee ₹13,999 (Admission ₹2,000 + Tuition ₹10,999 + Exam ₹1,000) · Eligibility: 12th Pass
 - [Advanced Diploma in Computer Applications (ADCA)](https://www.visionitinstitute.com/courses/adca): 12 Months · Total Fee ₹14,999 (Admission ₹2,000 + Tuition ₹11,999 + Exam ₹1,000) · Eligibility: 10th / 12th Pass
@@ -32,7 +34,7 @@ All diploma fees include admission, tuition, and exam fees; installment options 
 
 ## Key Pages
 - [Home](https://www.visionitinstitute.com/): Overview, popular courses, student reviews, and FAQs
-- [All Courses](https://www.visionitinstitute.com/courses): Full directory of all 7 offline computer courses
+- [All Courses](https://www.visionitinstitute.com/courses): Full directory of all 9 offline computer courses
 - [About Vision IT](https://www.visionitinstitute.com/about): Story, Mission, Vision, Goal, teaching methodology, facilities, and FAQs
 - [Faculty](https://www.visionitinstitute.com/faculty): Director and faculty profiles
 - [Vision Learn](https://www.visionitinstitute.com/learn): Digital Learning Management System (LMS) portal overview for enrolled students

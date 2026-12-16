@@ -9,6 +9,7 @@ import OfferSlider from "@/components/OfferSlider";
 import fs from "fs";
 import path from "path";
 import { buildSocialMetadata, ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
+import { AGENTIC_AI_COURSE_ID, WEB_DEVELOPMENT_COURSE_ID } from "@/features/courses/constants";
 
 const GoogleReviews = dynamic(() => import("@/features/reviews/components/GoogleReviews"), { ssr: true });
 const FAQSection = dynamic(() => import("@/components/HomeSections").then((mod) => mod.FAQSection), { ssr: true });
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
   title: {
     absolute: "Computer Institute in Pratappur | Vision IT",
   },
-  description: "Vision IT Computer Institute, Pratappur (Surajpur). Offline BCC, DCA, ADCA, MDCA and PGDCA courses with 70% practical lab training. Call 8103170595.",
+  description: "Vision IT Computer Institute, Pratappur (Surajpur). Agentic AI, Web Development, BCC, DCA, ADCA, MDCA and PGDCA courses. Call 8103170595.",
   alternates: {
     canonical: "/",
   },
   ...buildSocialMetadata({
     title: "Computer Institute in Pratappur | Vision IT",
-    description: "Vision IT Computer Institute, Pratappur (Surajpur). Offline BCC, DCA, ADCA, MDCA and PGDCA courses with 70% practical lab training. Call 8103170595.",
+    description: "Vision IT Computer Institute, Pratappur (Surajpur). Agentic AI, Web Development, BCC, DCA, ADCA, MDCA and PGDCA courses. Call 8103170595.",
     url: SITE_URL,
   }),
 };
@@ -85,6 +86,8 @@ export default async function Home() {
       "@type": "OfferCatalog",
       "name": "Offline Computer Courses",
       "itemListElement": [
+        { "@type": "Course", "name": "Agentic AI Course", "url": `${SITE_URL}/courses/agentic-ai` },
+        { "@type": "Course", "name": "Web Development Course", "url": `${SITE_URL}/courses/web-development` },
         { "@type": "Course", "name": "Basic Computer Course (BCC)", "url": `${SITE_URL}/courses/bcc` },
         { "@type": "Course", "name": "Diploma in Computer Applications (DCA)", "url": `${SITE_URL}/courses/dca` },
         { "@type": "Course", "name": "Advanced Diploma in Computer Applications (ADCA)", "url": `${SITE_URL}/courses/adca` },
@@ -109,7 +112,7 @@ export default async function Home() {
         "name": "Which courses are available at Vision IT?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "BCC (3 months), DCA (12 months), ADCA (12 months), MDCA (18 months), PGDCA (12 months), Tally Prime with GST (3 months), and School Students Computer Tuition (Class 6th–11th). All courses are conducted offline with hands-on computer lab training.",
+          "text": "Agentic AI (4 months), Web Development (6 months), BCC (3 months), DCA (12 months), ADCA (12 months), MDCA (18 months), PGDCA (12 months), Tally Prime with GST (3 months), and School Students Computer Tuition (Class 6th–11th). Courses are conducted offline.",
         },
       },
       {
@@ -117,7 +120,7 @@ export default async function Home() {
         "name": "What are the fees? Can I pay in installments?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "BCC is ₹2,999, DCA is ₹13,999, ADCA is ₹14,999, MDCA is ₹15,999, PGDCA is ₹16,999, Tally Prime with GST is ₹4,499, and School Computer Tuition is ₹599/month. Diploma fees include admission, tuition, and exam fees with flexible installment options available.",
+          "text": "Agentic AI is ₹8,999 total; contact the institute to confirm the fee breakdown and eligibility. Web Development is ₹9,499 total; contact the institute to confirm its fee breakdown. BCC is ₹2,999, DCA is ₹13,999, ADCA is ₹14,999, MDCA is ₹15,999, PGDCA is ₹16,999, Tally Prime with GST is ₹4,499, and School Computer Tuition is ₹599/month. Other diploma fees include admission, tuition, and exam fees.",
         },
       },
       {
@@ -169,8 +172,8 @@ export default async function Home() {
               Computer Institute in Pratappur, Surajpur
             </h1>
             <p className="mb-7 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
-              Learn BCC, DCA, ADCA, PGDCA, Tally Prime with GST, and School
-              Tuition through offline classes, Hindi instruction, and 70%
+              Learn Agentic AI, Web Development, BCC, DCA, ADCA, PGDCA, Tally
+              Prime with GST, and School Tuition through offline classes, Hindi instruction, and 70%
               practical lab training.
             </p>
 
@@ -225,6 +228,26 @@ export default async function Home() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-7xl mx-auto">
+          <CourseCard
+            title="Agentic AI Course"
+            badge="Agentic AI"
+            duration="4 Months"
+            mode="Offline"
+            price="₹8,999"
+            imageSrc="/courses/agentic-ai.svg"
+            detailsHref="/courses/agentic-ai"
+            applyHref={`/inquiry?courseId=${AGENTIC_AI_COURSE_ID}`}
+          />
+          <CourseCard
+            title="Web Development Course"
+            badge="Beginner Friendly"
+            duration="6 Months"
+            mode="Offline"
+            price="₹9,499"
+            imageSrc="/courses/web-development.svg"
+            detailsHref="/courses/web-development"
+            applyHref={`/inquiry?courseId=${WEB_DEVELOPMENT_COURSE_ID}`}
+          />
           <CourseCard
             title="Basic Computer Course (BCC)"
             badge="Beginner"
@@ -298,7 +321,7 @@ export default async function Home() {
         </div>
 
         <p className="text-center text-xs sm:text-sm text-slate-500 font-normal italic mt-6">
-          *Note: Fees include Admission, Tuition, and Exam fees. Installment options are available; please call for details.
+          *Note: Agentic AI and Web Development fee breakdowns should be confirmed with the institute. Call for details on other course fees and payment options.
         </p>
 
         <div className="text-center mt-8">
@@ -480,7 +503,7 @@ export default async function Home() {
           </h2>
 
           <p className="text-sm md:text-base text-slate-950 max-w-xl mx-auto mb-8 font-normal leading-relaxed">
-            Admissions open for BCC, DCA, ADCA, PGDCA, Tally Prime with GST, and School Computer Tuition. Visit our lab or call directly to book your seat.
+            Admissions open for Agentic AI, Web Development, BCC, DCA, ADCA, PGDCA, Tally Prime with GST, and School Computer Tuition. Visit our lab or call directly to book your seat.
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">

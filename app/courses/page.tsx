@@ -2,23 +2,48 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CourseCard from "@/components/CourseCard";
 import { CheckCircle2, PhoneCall, HelpCircle } from "lucide-react";
+import { AGENTIC_AI_COURSE_ID, WEB_DEVELOPMENT_COURSE_ID } from "@/features/courses/constants";
 import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Computer Courses in Pratappur (BCC, DCA, ADCA, PGDCA)",
-  description: "Explore 7 computer courses at Vision IT Pratappur: BCC (3 months), DCA, ADCA (12 months), MDCA (18 months), PGDCA (12 months), Tally Prime with GST, and School Tuition (Class 6-11). Offline classes, 70% practical.",
+  title: "Computer Courses in Pratappur | Vision IT",
+  description: "Explore 9 computer courses at Vision IT Pratappur, including Agentic AI, Web Development, BCC, DCA, ADCA, PGDCA, Tally Prime with GST, and School Tuition.",
   alternates: {
     canonical: "/courses",
   },
   ...buildSocialMetadata({
-    title: "Computer Courses in Pratappur (BCC, DCA, ADCA, PGDCA)",
-    description: "Explore 7 computer courses at Vision IT Pratappur: BCC (3 months), DCA, ADCA (12 months), MDCA (18 months), PGDCA (12 months), Tally Prime with GST, and School Tuition (Class 6-11). Offline classes, 70% practical.",
+    title: "Computer Courses in Pratappur | Vision IT",
+    description: "Explore 9 computer courses at Vision IT Pratappur, including Agentic AI, Web Development, BCC, DCA, ADCA, PGDCA, Tally Prime with GST, and School Tuition.",
     url: `${SITE_URL}/courses`,
   }),
 };
 
 export default function CoursesPage() {
   const courses = [
+    {
+      title: "Agentic AI Course",
+      badge: "4 Months • Agentic AI",
+      duration: "4 Months",
+      mode: "Offline Lab",
+      price: "₹8,999",
+      eligibility: "Confirm with institute",
+      imageSrc: "/courses/agentic-ai.svg",
+      detailsHref: "/courses/agentic-ai",
+      applyHref: `/inquiry?courseId=${AGENTIC_AI_COURSE_ID}`,
+      description: "Agentic AI fundamentals, agents and tool use, workflows and automation, evaluation, and safety."
+    },
+    {
+      title: "Web Development Course",
+      badge: "6 Months • Beginner Friendly",
+      duration: "6 Months",
+      mode: "Offline Lab",
+      price: "₹9,499",
+      eligibility: "No prior coding experience required",
+      imageSrc: "/courses/web-development.svg",
+      detailsHref: "/courses/web-development",
+      applyHref: `/inquiry?courseId=${WEB_DEVELOPMENT_COURSE_ID}`,
+      description: "Frontend web development with HTML, CSS, JavaScript, and responsive design."
+    },
     {
       title: "Basic Computer Course (BCC)",
       badge: "3 Months • Beginner",
@@ -139,7 +164,7 @@ export default function CoursesPage() {
             Computer Courses in Pratappur
           </h1>
           <p className="text-slate-950 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
-            Vision IT offers 7 practical, offline computer courses with hands-on lab training: BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition. Every program is taught offline with direct practice in our computer lab.
+            Vision IT offers 9 computer courses, including Agentic AI, Web Development, BCC, DCA, ADCA, MDCA, PGDCA, Tally Prime with GST, and School Computer Tuition.
           </p>
         </div>
       </section>

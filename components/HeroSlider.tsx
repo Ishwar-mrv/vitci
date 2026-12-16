@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/Button";
+import { AGENTIC_AI_COURSE_ID, WEB_DEVELOPMENT_COURSE_ID } from "@/features/courses/constants";
 
 interface Slide {
   course: string;
@@ -20,6 +21,22 @@ const SLIDES: Slide[] = [
     applyHref: "/inquiry",
     detailsLabel: "Explore Courses",
     applyLabel: "Apply Now",
+  },
+  {
+    course: "Agentic AI",
+    description: "Explore Agentic AI fundamentals, agents and tool use, workflows and automation, evaluation, and safety in 4 months.",
+    detailsHref: "/courses/agentic-ai",
+    applyHref: `/inquiry?courseId=${AGENTIC_AI_COURSE_ID}`,
+    detailsLabel: "Details",
+    applyLabel: "Apply",
+  },
+  {
+    course: "Web Development",
+    description: "Learn frontend web development with HTML, CSS, JavaScript, and responsive design in 6 months.",
+    detailsHref: "/courses/web-development",
+    applyHref: `/inquiry?courseId=${WEB_DEVELOPMENT_COURSE_ID}`,
+    detailsLabel: "Details",
+    applyLabel: "Apply",
   },
   {
     course: "BCC",
