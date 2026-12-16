@@ -56,38 +56,38 @@ export default function Header() {
         isVisible ? "translate-y-0" : "-translate-y-full"
       } ${
         isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80"
-          : "bg-white/90 backdrop-blur-sm border-b border-slate-100"
+          ? "bg-white shadow-sm border-b border-slate-200"
+          : "bg-white border-b border-slate-100"
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20 items-center">
+        <div className="flex justify-between h-16 md:h-20 items-center">
 
           {/* 🔵 Logo */}
           <SmartLink
             href="/"
-            className="flex items-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            className="flex items-center gap-2"
           >
             <Image
               src="https://res.cloudinary.com/ddiooxxks/image/upload/f_auto,q_auto/logo_unnut8.png"
               alt="Vision IT Logo"
-              width={44}
-              height={44}
+              width={40}
+              height={40}
               className="object-contain rounded-lg"
               priority
             />
             <div className="flex flex-col">
-              <span className="text-xl md:text-2xl font-normal text-slate-950 tracking-tight leading-none">
+              <span className="text-lg md:text-2xl font-normal text-slate-950 tracking-tight leading-none">
                 Vision<span className="text-blue-600">IT</span>
               </span>
-              <span className="text-[9px] font-normal text-slate-700 tracking-wider mt-1 uppercase">
+              <span className="text-[8px] md:text-[9px] font-normal text-slate-700 tracking-wider mt-1 uppercase">
                 Computer Institute
               </span>
             </div>
           </SmartLink>
 
           {/* 💻 Desktop Menu */}
-          <div className="hidden md:flex items-center gap-5 lg:gap-8">
+          <div className="hidden lg:flex items-center gap-5 lg:gap-8">
             <div className="flex items-center gap-5 lg:gap-8 pr-2">
               <NavLink href="/">Home</NavLink>
               <NavLink href="/courses">Courses</NavLink>
@@ -103,7 +103,7 @@ export default function Header() {
             <div className="pl-4 border-l border-slate-300">
               <SmartLink
                 href="/inquiry"
-                className="hidden md:inline-flex items-center justify-center h-10 px-6 rounded-full text-sm font-normal text-white bg-blue-600 shadow-sm hover:bg-blue-500 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap"
+                className="inline-flex items-center justify-center h-10 px-6 rounded-lg text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap"
               >
                 Apply Now
               </SmartLink>
@@ -111,10 +111,10 @@ export default function Header() {
           </div>
 
           {/* 📱 Mobile Right */}
-          <div className="md:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-3">
             <SmartLink
               href="/inquiry"
-              className="inline-flex items-center justify-center h-9 px-4 rounded-full text-xs font-normal text-white bg-blue-600 shadow-sm hover:bg-blue-500 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap"
+              className="inline-flex items-center justify-center h-9 px-3 sm:px-4 rounded-lg text-[11px] sm:text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap"
             >
               Apply Now
             </SmartLink>
@@ -140,8 +140,8 @@ export default function Header() {
 
       {/* 📱 Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="md:hidden absolute top-20 left-0 w-full bg-white border-b border-slate-200 shadow-xl animate-in fade-in slide-in-from-top-4 duration-200">
-          <div className="flex flex-col px-4 py-6 space-y-1 bg-white">
+        <div className="lg:hidden absolute top-16 left-0 w-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-white border-b border-slate-200 shadow-md animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="flex flex-col px-4 py-4 space-y-1 bg-white">
             <MobileLink href="/" onClick={handleClose}>Home</MobileLink>
             <MobileLink href="/courses" onClick={handleClose}>Courses</MobileLink>
             <MobileLink href="/about" onClick={handleClose}>About</MobileLink>
@@ -193,7 +193,7 @@ function MobileLink({ href, children, onClick, target, rel }: MobileLinkProps) {
       onClick={onClick}
       target={target}
       rel={rel}
-      className="block w-full px-4 py-3 rounded-xl text-base font-normal text-slate-950 hover:bg-slate-50 hover:text-blue-700 transition-all duration-200"
+      className="block w-full px-4 py-3 rounded-lg text-base font-normal text-slate-950 hover:bg-slate-50 hover:text-blue-700 transition-colors"
     >
       {children}
     </SmartLink>

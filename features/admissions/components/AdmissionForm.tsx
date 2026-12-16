@@ -440,7 +440,7 @@ export default function AdmissionForm({
       <div className="flex justify-end pt-3 border-t border-slate-200">
         <Button
           disabled={isSubmitting}
-          className="bg-black hover:bg-slate-900 text-white font-normal text-xs px-6 py-2.5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 disabled:opacity-70 flex items-center gap-2 cursor-pointer"
+          className="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-medium text-sm px-6 py-3 rounded-lg transition-colors disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
         >
           {isSubmitting ? (
             <span className="flex items-center justify-center gap-2">

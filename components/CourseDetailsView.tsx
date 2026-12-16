@@ -87,11 +87,11 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
   };
 
   const stats = [
-    { label: "DURATION", value: course.duration, icon: Clock },
-    { label: "LEVEL", value: course.level, icon: BarChart3 },
-    { label: "ELIGIBILITY", value: course.eligibility, icon: GraduationCap },
-    { label: "LANGUAGE", value: course.language, icon: Globe },
-    { label: "MODE", value: course.mode, icon: MapPin },
+    { label: "Duration", value: course.duration, icon: Clock },
+    { label: "Level", value: course.level, icon: BarChart3 },
+    { label: "Eligibility", value: course.eligibility, icon: GraduationCap },
+    { label: "Language", value: course.language, icon: Globe },
+    { label: "Mode", value: course.mode, icon: MapPin },
   ];
 
   const highlights = [
@@ -133,9 +133,9 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
   ];
 
   return (
-    <main className="w-full bg-[#f8fafd] min-h-screen text-slate-800 pb-28">
+    <main className="w-full bg-slate-50 min-h-screen text-slate-800 pb-40 sm:pb-28">
       {/* Header Bar */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200/80 px-4 py-3.5 sm:px-8 lg:px-12 shadow-sm">
+      <header className="sticky top-0 z-40 bg-white border-b border-slate-200 px-4 py-3 sm:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link
             href="/courses"
@@ -147,7 +147,7 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
           <div className="relative">
             <button
               onClick={handleShare}
-              className="p-2 text-slate-500 hover:text-slate-800 rounded-full hover:bg-slate-100 transition-all cursor-pointer flex items-center justify-center"
+              className="p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer flex items-center justify-center"
               title="Share Course"
             >
               <Share2 className="w-4 h-4" />
@@ -338,9 +338,9 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
 
         {/* Right Sticky Sidebar (Fees & Enrolment) */}
         <div className="lg:col-span-1 space-y-6">
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm sticky top-24 space-y-6">
+          <div className="bg-white p-5 sm:p-8 rounded-2xl border border-slate-200 shadow-sm lg:sticky lg:top-24 space-y-6">
             <div>
-              <span className="text-[10px] font-normal uppercase tracking-wider text-slate-700">
+              <span className="text-xs font-medium text-slate-600">
                 {isSchoolTuition ? "Monthly Tuition Fee" : "Total Course Fee"}
               </span>
               <div className="text-3xl font-normal text-slate-950 mt-1">
@@ -381,7 +381,7 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
 
             {/* Inclusions */}
             <div className="space-y-3 pt-2">
-              <p className="text-[10px] font-normal uppercase tracking-wider text-slate-700">Course Includes</p>
+              <p className="text-sm font-medium text-slate-700">Course includes</p>
               <ul className="space-y-2 text-xs font-normal text-slate-950">
                 <li className="flex items-center gap-2">
                   <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -420,7 +420,7 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
             <div className="space-y-2 pt-2">
               <Link
                 href={`/inquiry?courseId=${course.courseId}`}
-                className="w-full block text-center py-3.5 px-4 bg-blue-600 hover:bg-blue-500 text-white font-normal text-sm rounded-2xl shadow-sm transition-all"
+                className="w-full block text-center py-3.5 px-4 bg-blue-700 hover:bg-blue-800 text-white font-medium text-sm rounded-xl transition-colors"
               >
                 Apply Now
               </Link>
@@ -436,7 +436,7 @@ export default function CourseDetailsView({ course }: { course: CourseData }) {
       </div>
 
       {/* Viewport bottom bar */}
-      <div className="fixed bottom-0 inset-x-0 bg-slate-950 text-white py-3 border-t border-slate-800 z-50 px-4 sm:px-8">
+      <div className="fixed bottom-0 inset-x-0 bg-slate-950 text-white py-3 border-t border-slate-800 z-50 px-3 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
           <div className="text-center sm:text-left">
             <div className="text-xs sm:text-sm font-normal text-white">

@@ -24,10 +24,17 @@ All diploma fees include admission, tuition, and exam fees; installment options 
 - [Tally Prime with GST](https://www.visionitinstitute.com/courses/tally): 3 Months · Total Fee ₹4,499 · Eligibility: 10th / 12th Pass
 - [School Computer Tuition (Class 6th – 11th)](https://www.visionitinstitute.com/courses/school-tuition): Monthly Batches · ₹599 / month · Eligibility: Class 6th to 11th Students
 
+## Faculty
+- [Faculty Directory](https://www.visionitinstitute.com/faculty): Profiles of the institute's director and faculty members
+- [Ishwar Singh](https://www.visionitinstitute.com/faculty/ishwar-singh): Director with 4+ years of professional experience in teaching and IT; ishwar.singh@visionitinstitute.com
+- [Sunita](https://www.visionitinstitute.com/faculty/sunita): Faculty member supporting students' practical computer skills; sunita@visionitinstitute.com
+- [Geeta](https://www.visionitinstitute.com/faculty/geeta): Faculty member supporting practical computer learning and students; geeta@visionitinstitute.com
+
 ## Key Pages
 - [Home](https://www.visionitinstitute.com/): Overview, popular courses, student reviews, and FAQs
 - [All Courses](https://www.visionitinstitute.com/courses): Full directory of all 7 offline computer courses
 - [About Vision IT](https://www.visionitinstitute.com/about): Story, Mission, Vision, Goal, teaching methodology, facilities, and FAQs
+- [Faculty](https://www.visionitinstitute.com/faculty): Director and faculty profiles
 - [Vision Learn](https://www.visionitinstitute.com/learn): Digital Learning Management System (LMS) portal overview for enrolled students
 - [Verify Student Record](https://www.visionitinstitute.com/verify): Certificate verification using Certificate ID and Date of Birth
 - [Apply / Admission Inquiry](https://www.visionitinstitute.com/inquiry): Online admission inquiry form

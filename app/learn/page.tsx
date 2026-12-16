@@ -144,18 +144,18 @@ const features = [
 ];
 
 const colorMap: Record<string, { bg: string; text: string; hoverBg: string; hoverCard: string; border: string }> = {
-  blue: { bg: "bg-blue-100", text: "text-blue-600", hoverBg: "group-hover:bg-blue-600", hoverCard: "hover:bg-blue-50", border: "border-blue-100" },
-  indigo: { bg: "bg-indigo-100", text: "text-indigo-600", hoverBg: "group-hover:bg-indigo-600", hoverCard: "hover:bg-indigo-50", border: "border-indigo-100" },
-  purple: { bg: "bg-purple-100", text: "text-purple-600", hoverBg: "group-hover:bg-purple-600", hoverCard: "hover:bg-purple-50", border: "border-purple-100" },
-  emerald: { bg: "bg-emerald-100", text: "text-emerald-600", hoverBg: "group-hover:bg-emerald-600", hoverCard: "hover:bg-emerald-50", border: "border-emerald-100" },
-  amber: { bg: "bg-amber-100", text: "text-amber-600", hoverBg: "group-hover:bg-amber-600", hoverCard: "hover:bg-amber-50", border: "border-amber-100" },
-  rose: { bg: "bg-rose-100", text: "text-rose-600", hoverBg: "group-hover:bg-rose-600", hoverCard: "hover:bg-rose-50", border: "border-rose-100" },
-  cyan: { bg: "bg-cyan-100", text: "text-cyan-600", hoverBg: "group-hover:bg-cyan-600", hoverCard: "hover:bg-cyan-50", border: "border-cyan-100" },
-  violet: { bg: "bg-violet-100", text: "text-violet-600", hoverBg: "group-hover:bg-violet-600", hoverCard: "hover:bg-violet-50", border: "border-violet-100" },
-  sky: { bg: "bg-sky-100", text: "text-sky-600", hoverBg: "group-hover:bg-sky-600", hoverCard: "hover:bg-sky-50", border: "border-sky-100" },
-  teal: { bg: "bg-teal-100", text: "text-teal-600", hoverBg: "group-hover:bg-teal-600", hoverCard: "hover:bg-teal-50", border: "border-teal-100" },
-  orange: { bg: "bg-orange-100", text: "text-orange-600", hoverBg: "group-hover:bg-orange-600", hoverCard: "hover:bg-orange-50", border: "border-orange-100" },
-  pink: { bg: "bg-pink-100", text: "text-pink-600", hoverBg: "group-hover:bg-pink-600", hoverCard: "hover:bg-pink-50", border: "border-pink-100" },
+  blue: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  indigo: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  purple: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  emerald: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  amber: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  rose: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  cyan: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  violet: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  sky: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  teal: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  orange: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
+  pink: { bg: "bg-slate-100", text: "text-blue-800", hoverBg: "group-hover:bg-blue-700", hoverCard: "hover:bg-slate-50", border: "border-slate-200" },
 };
 
 const journeySteps = [
@@ -227,42 +227,25 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           1. HERO SECTION
       ════════════════════════════════════════════════════════════ */}
-      <section className="relative bg-slate-50 pt-16 pb-24 overflow-hidden border-b border-slate-200/60">
-        {/* Gradient backgrounds */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-100/70 via-slate-50 to-slate-50 pointer-events-none" />
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-400/40 rounded-full blur-[80px] opacity-80 pointer-events-none" />
-        <div className="absolute top-1/2 right-0 w-80 h-80 bg-indigo-400/40 rounded-full blur-[80px] opacity-80 pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-purple-400/20 rounded-full blur-[60px] pointer-events-none" />
-
-        {/* Tech Grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080801a_1px,transparent_1px),linear-gradient(to_bottom,#8080801a_1px,transparent_1px)] bg-[size:24px_24px]" />
-
-        <div className="container mx-auto px-6 lg:px-8 relative z-10 text-center max-w-4xl">
+      <section className="relative bg-white pt-10 sm:pt-14 pb-16 sm:pb-20 border-b border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 mb-5 px-3 py-1 bg-blue-50 text-blue-700 font-semibold rounded-full text-xs border border-blue-200/60 shadow-sm cursor-default">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
-            </span>
-            Official Digital Campus • LMS Portal
+          <div className="inline-flex items-center gap-2 mb-5 px-3 py-1 bg-slate-100 text-slate-700 font-medium rounded-lg text-xs border border-slate-200 cursor-default">
+            Vision Learn · Student Portal
           </div>
 
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight mb-4 leading-tight text-slate-900">
-            Your Classroom, <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-              Everywhere You Go.
-            </span>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight mb-4 leading-tight text-slate-900">
+            Your classroom, wherever you study
           </h1>
 
           <p className="text-sm md:text-base text-slate-600 mb-8 leading-relaxed max-w-2xl mx-auto">
-            Experience seamless learning with <strong className="text-slate-800">Vision Learn</strong> — our powerful Learning Management System.
-            Access courses, track progress, submit assignments, and connect with instructors <span className="font-semibold text-blue-600">24/7</span>.
+            Use <strong className="text-slate-800">Vision Learn</strong> to access course materials, follow your progress, and stay in touch with instructors.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row justify-center items-center gap-3">
             <PortalLink
-              className="w-full sm:w-auto px-7 h-12 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 rounded-full font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl flex items-center justify-center border-none group cursor-pointer"
+              className="w-full sm:w-auto px-7 h-12 bg-blue-700 text-white rounded-lg font-medium text-sm transition-colors hover:bg-blue-800 flex items-center justify-center border-none group cursor-pointer"
             >
               Login to Portal
               <IconArrow />
@@ -270,7 +253,7 @@ export default function LearnPage() {
             <Button
               href="#features"
               variant="outline"
-              className="w-full sm:w-auto px-7 h-12 rounded-full bg-white shadow-sm border border-slate-200 text-slate-700 hover:!text-white hover:!bg-slate-900 hover:!border-slate-900 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center font-semibold text-sm"
+              className="w-full sm:w-auto px-7 h-12 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors flex items-center justify-center font-medium text-sm"
             >
               Explore Features ↓
             </Button>
@@ -300,19 +283,18 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           2. DASHBOARD MOCKUP SECTION
       ════════════════════════════════════════════════════════════ */}
-      <section className="relative -mt-12 z-20 px-6 lg:px-8 pb-12">
+      <section className="relative -mt-8 sm:-mt-12 z-20 px-4 sm:px-6 lg:px-8 pb-8 sm:pb-12">
         <div className="container mx-auto max-w-4xl">
-          <div className="bg-slate-900 rounded-2xl shadow-2xl shadow-slate-900/30 border border-slate-700/50 overflow-hidden flex items-center justify-center aspect-video relative group">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/30 to-indigo-500/30 mix-blend-overlay" />
+          <div className="bg-slate-900 rounded-2xl shadow-md border border-slate-700 overflow-hidden flex items-center justify-center aspect-[4/3] sm:aspect-video relative">
 
             {/* Abstract dashboard representation */}
             <div className="w-full h-full p-4 md:p-6 flex flex-col gap-3 bg-slate-900/95 backdrop-blur-sm">
               {/* Navbar mock */}
               <div className="flex items-center gap-3 mb-2 border-b border-slate-800 pb-3">
-                <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg shadow-inner" />
+                <div className="w-8 h-8 bg-blue-700 rounded-lg" />
                 <div className="h-5 w-28 bg-slate-800 rounded-md" />
                 <div className="ml-auto flex gap-2 items-center">
-                  <div className="h-3 w-3 bg-emerald-400/80 rounded-full animate-pulse" />
+                  <div className="h-3 w-3 bg-blue-400 rounded-full" />
                   <div className="h-8 w-8 bg-slate-800 rounded-full" />
                 </div>
               </div>
@@ -321,14 +303,13 @@ export default function LearnPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 flex-grow">
                 <div className="md:col-span-2 flex flex-col gap-4">
                   {/* Main Video block */}
-                  <div className="flex-grow bg-slate-800 rounded-xl border border-slate-700 relative overflow-hidden group-hover:border-blue-500/50 transition-colors duration-500 shadow-inner">
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent" />
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-md border border-white/20 group-hover:scale-110 transition-transform duration-500">
+                  <div className="flex-grow bg-slate-800 rounded-xl border border-slate-700 relative overflow-hidden">
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white/10 rounded-full flex items-center justify-center border border-white/20">
                       <div className="w-4 h-4 bg-white rounded-sm transform translate-x-0.5 [clip-path:polygon(0_0,0_100%,100%_50%)]" />
                     </div>
                     {/* Progress bar mock */}
                     <div className="absolute bottom-0 left-0 w-full h-1.5 bg-slate-700">
-                      <div className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 w-2/5 rounded-r-full" />
+                      <div className="h-full bg-blue-500 w-2/5 rounded-r-full" />
                     </div>
                   </div>
                 </div>
@@ -370,12 +351,12 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           3. STATS BAR
       ════════════════════════════════════════════════════════════ */}
-      <section className="py-10 bg-white border-y border-slate-100">
+      <section className="py-8 sm:py-10 bg-white border-y border-slate-200">
         <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                <div className="text-2xl md:text-3xl font-semibold text-slate-900">
                   {s.value}
                 </div>
                 <div className="text-xs md:text-sm text-slate-500 font-medium mt-1">{s.label}</div>
@@ -389,14 +370,14 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           4. FEATURES SECTION (12 Features Grid)
       ════════════════════════════════════════════════════════════ */}
-      <section id="features" className="py-20 bg-white relative">
+      <section id="features" className="py-12 sm:py-16 bg-white relative">
         <div className="container mx-auto px-6 lg:px-8 max-w-6xl">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-indigo-50 text-indigo-700 font-semibold rounded-full text-xs border border-indigo-200/60">
+            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-slate-100 text-slate-700 font-medium rounded-lg text-xs border border-slate-200">
               Platform Features
             </div>
             <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 mb-3">
-              Everything You Need to <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Succeed</span>
+              Tools for your course
             </h2>
             <p className="text-xs md:text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed">
               Our custom-built Learning Management System provides all the tools required to master your tech skills — bridging the gap between classroom and home.
@@ -409,11 +390,11 @@ export default function LearnPage() {
               return (
                 <div
                   key={f.title}
-                  className={`bg-slate-50/80 rounded-2xl p-6 ${c.hoverCard} transition-all duration-300 group border border-slate-100 hover:shadow-md hover:-translate-y-0.5`}
+                  className={`bg-white rounded-2xl p-5 sm:p-6 ${c.hoverCard} transition-colors group border ${c.border}`}
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div
-                      className={`w-10 h-10 ${c.bg} ${c.text} rounded-xl flex items-center justify-center group-hover:scale-110 ${c.hoverBg} group-hover:text-white transition-all duration-300 shadow-sm shrink-0`}
+                      className={`w-10 h-10 ${c.bg} ${c.text} rounded-lg flex items-center justify-center ${c.hoverBg} group-hover:text-white transition-colors shrink-0`}
                     >
                       {f.icon}
                     </div>
@@ -431,18 +412,14 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           5. HOW IT WORKS (Student Journey)
       ════════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-slate-50 relative overflow-hidden">
-        {/* Background decorations */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-blue-200/30 rounded-full blur-[80px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-200/30 rounded-full blur-[80px] pointer-events-none" />
-
-        <div className="container mx-auto px-6 lg:px-8 max-w-5xl relative z-10">
+      <section className="py-12 sm:py-16 bg-slate-50 border-y border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-blue-50 text-blue-700 font-semibold rounded-full text-xs border border-blue-200/60">
               Student Journey
             </div>
             <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 mb-3">
-              How Vision Learn <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Works</span>
+              How Vision Learn works
             </h2>
             <p className="text-xs md:text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
               Getting started is simple. Follow these four easy steps to begin your learning journey with us.
@@ -454,10 +431,10 @@ export default function LearnPage() {
               <div key={s.step} className="relative">
                 {/* Connector line (hidden on last item & mobile) */}
                 {i < journeySteps.length - 1 && (
-                  <div className="hidden lg:block absolute top-10 left-[calc(50%+2rem)] w-[calc(100%-2rem)] h-px bg-gradient-to-r from-blue-300 to-indigo-200 z-0" />
+                  <div className="hidden lg:block absolute top-10 left-[calc(50%+2rem)] w-[calc(100%-2rem)] h-px bg-slate-200 z-0" />
                 )}
-                <div className="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 text-center z-10">
-                  <div className="w-12 h-12 mx-auto mb-4 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-2xl flex items-center justify-center font-bold text-sm shadow-lg shadow-blue-500/20">
+                <div className="relative bg-white rounded-2xl p-5 border border-slate-200 shadow-sm text-center z-10">
+                  <div className="w-12 h-12 mx-auto mb-4 bg-blue-700 text-white rounded-xl flex items-center justify-center font-medium text-sm">
                     {s.step}
                   </div>
                   <h3 className="text-sm md:text-base font-semibold text-slate-900 mb-2">{s.title}</h3>
@@ -473,10 +450,10 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           6. COMPARISON TABLE: Vision Learn vs Traditional
       ════════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="container mx-auto px-6 lg:px-8 max-w-3xl">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-emerald-50 text-emerald-700 font-semibold rounded-full text-xs border border-emerald-200/60">
+            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-slate-100 text-slate-700 font-medium rounded-lg text-xs border border-slate-200">
               Why Vision Learn?
             </div>
             <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 mb-3">
@@ -487,24 +464,24 @@ export default function LearnPage() {
             </p>
           </div>
 
-          <div className="bg-slate-50 rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             {/* Table Header */}
-            <div className="grid grid-cols-3 bg-slate-100 border-b border-slate-200">
-              <div className="px-5 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Feature</div>
-              <div className="px-5 py-4 text-xs font-bold text-blue-600 uppercase tracking-wider text-center">Vision Learn</div>
-              <div className="px-5 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Traditional</div>
+            <div className="grid grid-cols-[minmax(0,1fr)_72px_72px] sm:grid-cols-3 bg-slate-100 border-b border-slate-200">
+              <div className="px-3 sm:px-5 py-4 text-[11px] sm:text-xs font-medium text-slate-600">Feature</div>
+              <div className="px-2 sm:px-5 py-4 text-[11px] sm:text-xs font-medium text-blue-800 text-center break-words">Vision Learn</div>
+              <div className="px-2 sm:px-5 py-4 text-[11px] sm:text-xs font-medium text-slate-600 text-center break-words">Traditional</div>
             </div>
             {/* Table Rows */}
             {comparisonData.map((row, i) => (
               <div
                 key={row.feature}
-                className={`grid grid-cols-3 items-center ${i < comparisonData.length - 1 ? "border-b border-slate-100" : ""} hover:bg-white transition-colors`}
+                className={`grid grid-cols-[minmax(0,1fr)_72px_72px] sm:grid-cols-3 items-center ${i < comparisonData.length - 1 ? "border-b border-slate-100" : ""}`}
               >
-                <div className="px-5 py-3.5 text-xs md:text-sm text-slate-700 font-medium">{row.feature}</div>
-                <div className="px-5 py-3.5 flex justify-center">
+                <div className="px-3 sm:px-5 py-3.5 text-xs md:text-sm text-slate-700">{row.feature}</div>
+                <div className="px-2 sm:px-5 py-3.5 flex justify-center">
                   {row.learn ? <IconCheck /> : <IconX />}
                 </div>
-                <div className="px-5 py-3.5 flex justify-center">
+                <div className="px-2 sm:px-5 py-3.5 flex justify-center">
                   {row.traditional ? <IconCheck /> : <IconX />}
                 </div>
               </div>
@@ -517,16 +494,14 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           7. FEATURE DEEP-DIVE SECTION
       ════════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-slate-50 relative overflow-hidden">
-        <div className="absolute top-1/2 -translate-y-1/2 -right-32 w-96 h-96 bg-blue-200/20 rounded-full blur-[100px] pointer-events-none" />
-
-        <div className="container mx-auto px-6 lg:px-8 max-w-5xl relative z-10">
+      <section className="py-12 sm:py-16 bg-slate-50 border-y border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-purple-50 text-purple-700 font-semibold rounded-full text-xs border border-purple-200/60">
+            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-slate-100 text-slate-700 font-medium rounded-lg text-xs border border-slate-200">
               Deep Dive
             </div>
             <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 mb-3">
-              Features <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600">Explained</span>
+              Course tools in practice
             </h2>
           </div>
 
@@ -548,20 +523,19 @@ export default function LearnPage() {
                 ))}
               </ul>
             </div>
-            <div className="bg-slate-900 rounded-2xl p-6 aspect-video relative overflow-hidden border border-slate-700/50 shadow-xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-md border border-white/20">
+            <div className="bg-slate-900 rounded-2xl p-4 sm:p-6 aspect-video relative overflow-hidden border border-slate-700">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white/10 rounded-full flex items-center justify-center border border-white/20">
                 <div className="w-5 h-5 bg-white rounded-sm transform translate-x-0.5 [clip-path:polygon(0_0,0_100%,100%_50%)]" />
               </div>
               <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
                 <div className="flex-grow h-1 bg-slate-700 rounded-full overflow-hidden">
-                  <div className="h-full w-1/3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" />
+                  <div className="h-full w-1/3 bg-blue-500 rounded-full" />
                 </div>
                 <span className="text-[10px] text-slate-400 font-mono">12:34 / 45:20</span>
               </div>
               <div className="absolute top-4 left-4 flex items-center gap-2">
-                <div className="h-2 w-2 bg-red-500 rounded-full animate-pulse" />
-                <span className="text-[10px] text-slate-400 font-medium">RECORDED</span>
+                <div className="h-2 w-2 bg-blue-400 rounded-full" />
+                <span className="text-[10px] text-slate-400 font-medium">Recorded lecture</span>
               </div>
             </div>
           </div>
@@ -572,10 +546,10 @@ export default function LearnPage() {
               {/* Mock progress dashboard */}
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-semibold text-slate-700">Your Progress</span>
-                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">72% Complete</span>
+                <span className="text-xs font-medium text-blue-800 bg-blue-50 px-2 py-1 rounded-lg">72% complete</span>
               </div>
               <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden mb-4">
-                <div className="h-full w-[72%] bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full" />
+                <div className="h-full w-[72%] bg-blue-700 rounded-full" />
               </div>
               <div className="space-y-3">
                 {[
@@ -605,10 +579,10 @@ export default function LearnPage() {
               </div>
             </div>
             <div className="order-1 md:order-2">
-              <div className="inline-flex items-center gap-2 mb-3 px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded-lg text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 mb-3 px-2 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-medium">
                 <IconChart /> Analytics
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-3">Detailed Progress Analytics</h3>
+              <h3 className="text-lg md:text-xl font-semibold text-slate-900 mb-3">Detailed Progress Analytics</h3>
               <p className="text-sm text-slate-500 leading-relaxed mb-4">
                 Your personal dashboard shows exactly where you stand. Track module completion, quiz scores, attendance, and assignment submissions — all in real-time.
               </p>
@@ -625,10 +599,10 @@ export default function LearnPage() {
           {/* Feature 3: Assignments */}
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 mb-3 px-2 py-0.5 bg-purple-50 text-purple-600 rounded-lg text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 mb-3 px-2 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-medium">
                 <IconBook /> Study Hub
               </div>
-              <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-3">Assignment Submission & Resources</h3>
+              <h3 className="text-lg md:text-xl font-semibold text-slate-900 mb-3">Assignment Submission & Resources</h3>
               <p className="text-sm text-slate-500 leading-relaxed mb-4">
                 All your study materials in one place. Download lecture notes as PDFs, access source code repositories, and submit completed assignments directly for instructor review.
               </p>
@@ -640,24 +614,24 @@ export default function LearnPage() {
                 ))}
               </ul>
             </div>
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm">
               {/* Mock assignments panel */}
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between gap-3 mb-4">
                 <span className="text-xs font-semibold text-slate-700">Recent Assignments</span>
                 <span className="text-[10px] text-blue-600 font-semibold cursor-pointer hover:underline">View All →</span>
               </div>
               <div className="space-y-3">
                 {[
-                  { name: "Build a Portfolio Website", status: "Submitted", color: "emerald" },
-                  { name: "JavaScript Quiz #3", status: "Graded: 92%", color: "blue" },
-                  { name: "React Todo App", status: "Due: Jun 10", color: "amber" },
-                  { name: "SQL Database Design", status: "Not Started", color: "slate" },
+                  { name: "Build a Portfolio Website", status: "Submitted" },
+                  { name: "JavaScript Quiz #3", status: "Graded: 92%" },
+                  { name: "React Todo App", status: "Due: Jun 10" },
+                  { name: "SQL Database Design", status: "Not Started" },
                 ].map((a) => (
                   <div key={a.name} className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100 hover:border-slate-200 transition-colors">
-                    <div className={`w-2 h-8 rounded-full bg-${a.color}-400 shrink-0`} />
+                    <div className="w-2 h-8 rounded-full bg-blue-700 shrink-0" />
                     <div className="flex-grow min-w-0">
                       <div className="text-xs font-semibold text-slate-700 truncate">{a.name}</div>
-                      <div className={`text-[10px] font-medium text-${a.color}-600`}>{a.status}</div>
+                      <div className="text-[10px] text-slate-600">{a.status}</div>
                     </div>
                     <IconDownload />
                   </div>
@@ -672,14 +646,14 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           8. FAQ SECTION
       ════════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="container mx-auto px-6 lg:px-8 max-w-3xl">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-amber-50 text-amber-700 font-semibold rounded-full text-xs border border-amber-200/60">
+            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 bg-slate-100 text-slate-700 font-medium rounded-lg text-xs border border-slate-200">
               Got Questions?
             </div>
             <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 mb-3">
-              Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">Questions</span>
+              Frequently asked questions
             </h2>
           </div>
 
@@ -708,27 +682,15 @@ export default function LearnPage() {
       {/* ════════════════════════════════════════════════════════════
           9. BOTTOM CTA SECTION
       ════════════════════════════════════════════════════════════ */}
-      <section className="py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-slate-900" />
-        {/* Animated Glows */}
-        <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-blue-500/30 rounded-full blur-[120px] pointer-events-none translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 left-0 w-[40rem] h-[40rem] bg-indigo-500/30 rounded-full blur-[120px] pointer-events-none -translate-x-1/2 translate-y-1/2" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-purple-500/15 rounded-full blur-[100px] pointer-events-none" />
-
-        {/* Subtle pattern overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:20px_20px]" />
-
-        <div className="container mx-auto px-6 lg:px-8 relative z-10 text-center max-w-2xl">
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-white/10 text-blue-300 font-semibold rounded-full text-xs border border-white/10">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-            </span>
+      <section className="py-12 sm:py-16 bg-slate-900">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-2xl">
+          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-white/10 text-slate-200 font-medium rounded-lg text-xs border border-white/10">
+            <span className="inline-flex rounded-full h-2 w-2 bg-blue-400" />
             Portal is Live
           </div>
 
-          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4">
-            Ready to Start <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Learning?</span>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-white mb-4">
+            Continue learning with Vision Learn
           </h2>
           <p className="text-blue-100/70 text-sm md:text-base max-w-xl mx-auto mb-8 font-medium leading-relaxed">
             Log in to the Vision Learn portal with your student credentials and pick up right where you left off. Your next skill is just one click away.
@@ -736,14 +698,14 @@ export default function LearnPage() {
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-3">
             <PortalLink
-              className="px-7 h-12 rounded-full bg-white text-slate-900 hover:bg-blue-600 hover:text-white transition-all duration-300 hover:-translate-y-0.5 font-semibold text-sm inline-flex items-center justify-center gap-2 group w-full sm:w-auto shadow-lg cursor-pointer"
+              className="px-7 h-12 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition-colors font-medium text-sm inline-flex items-center justify-center gap-2 group w-full sm:w-auto cursor-pointer"
             >
               Go to Portal
               <IconArrow />
             </PortalLink>
             <Link
               href="/courses"
-              className="px-7 h-12 rounded-full bg-transparent border border-white/20 text-white hover:bg-white/10 transition-all duration-300 hover:-translate-y-0.5 font-semibold text-sm inline-flex items-center justify-center w-full sm:w-auto"
+              className="px-7 h-12 rounded-lg bg-transparent border border-white/30 text-white hover:bg-white/10 transition-colors font-medium text-sm inline-flex items-center justify-center w-full sm:w-auto"
             >
               Explore Courses
             </Link>

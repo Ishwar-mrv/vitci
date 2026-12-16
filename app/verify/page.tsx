@@ -33,15 +33,15 @@ export default async function VerifyPage({
   ]);
 
   return (
-    <main className="w-full bg-[#f8fafc] min-h-screen py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <main className="w-full bg-slate-50 min-h-screen pt-16 sm:pt-20 pb-12 px-4 sm:px-6 lg:px-8 font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
-        <div className="text-center mb-10 pt-16 sm:pt-20">
-          <h1 className="text-3xl md:text-4xl font-normal text-slate-950 mb-3 tracking-tight">
+        <div className="text-center mb-8 sm:mb-10 pt-4 sm:pt-8">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-normal text-slate-950 mb-3 tracking-tight">
             Verify Student Record
           </h1>
           <p className="text-slate-950 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-normal">

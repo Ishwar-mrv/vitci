@@ -46,9 +46,9 @@ export default function ContactForm() {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h3 className="text-3xl font-black text-slate-900 mb-3 tracking-tight">Message Sent!</h3>
+        <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900 mb-3 tracking-tight">Message Sent</h3>
         <p className="text-slate-500 max-w-sm mb-8 leading-relaxed">
-          Thank you for reaching out. We're redirecting you to WhatsApp for a faster response...
+          Thank you for reaching out. We&apos;re redirecting you to WhatsApp for a faster response...
         </p>
 
         {/* Animated Redirect Indicator */}
@@ -118,7 +118,7 @@ export default function ContactForm() {
 
       <button
         type="submit" disabled={isPending}
-        className="group relative flex items-center justify-center w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-full shadow-md hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 disabled:opacity-70 disabled:pointer-events-none text-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+        className="group relative flex items-center justify-center w-full py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-lg transition-colors disabled:opacity-70 disabled:pointer-events-none text-base outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
       >
         {isPending ? (
           <>
@@ -135,7 +135,7 @@ export default function ContactForm() {
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs font-medium text-slate-400">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-        Your information is secure. You'll be redirected to WhatsApp for faster support.
+        Your information is secure. You&apos;ll be redirected to WhatsApp for faster support.
       </p>
     </form>
   );

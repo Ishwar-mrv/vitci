@@ -24,7 +24,7 @@ export default function CourseCard({
   applyHref,
 }: CourseCardProps) {
   return (
-    <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-lg transition-all duration-300 flex flex-col h-full">
+    <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
       {/* Course Image */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
         <Image
@@ -41,7 +41,7 @@ export default function CourseCard({
       {/* Card Body */}
       <div className="p-5 flex flex-col flex-grow space-y-4">
         {/* Badge */}
-        <span className="inline-block px-3 py-1 text-[11px] font-normal rounded-full bg-slate-100 text-slate-950 w-max uppercase tracking-wider border border-slate-200">
+        <span className="inline-block px-3 py-1 text-xs font-normal rounded-lg bg-slate-100 text-slate-950 w-max border border-slate-200">
           {badge}
         </span>
 
@@ -79,14 +79,14 @@ export default function CourseCard({
             {detailsHref && (
               <SmartLink
                 href={detailsHref}
-                className="px-4 py-2 border border-slate-300 hover:border-slate-400 text-slate-950 font-normal text-xs rounded-lg transition-colors bg-white hover:bg-slate-50"
+                className="px-3 sm:px-4 py-2 border border-slate-300 hover:border-slate-400 text-slate-950 font-normal text-xs rounded-lg transition-colors bg-white hover:bg-slate-50"
               >
                 Details
               </SmartLink>
             )}
             <SmartLink
               href={applyHref}
-              className="px-4 py-2 bg-slate-950 hover:bg-black text-white font-normal text-xs rounded-lg transition-colors"
+              className="px-3 sm:px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-medium text-xs rounded-lg transition-colors"
             >
               Apply
             </SmartLink>

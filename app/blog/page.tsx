@@ -5,6 +5,7 @@ import fs from "fs";
 import path from "path";
 import Image from "next/image";
 import { Metadata } from "next";
+import { BookOpen } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildSocialMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -80,10 +81,8 @@ export default async function BlogListingPage() {
       />
 
       {/* Header */}
-      <section className="bg-white pt-24 pb-16 border-b relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/3"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center relative z-10">
+      <section className="bg-white pt-24 md:pt-28 pb-12 md:pb-16 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
           <h1 className="text-xl md:text-2xl lg:text-3xl font-normal text-slate-950 mb-4 tracking-tight">
             Our <span className="text-blue-600">Blog</span>
           </h1>
@@ -99,7 +98,7 @@ export default async function BlogListingPage() {
 
         {sortedBlogs.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-3xl shadow border max-w-2xl mx-auto">
-            <span className="text-4xl block mb-3">✍️</span>
+            <BookOpen className="w-8 h-8 text-slate-400 mx-auto mb-3" aria-hidden="true" />
             <h2 className="text-lg md:text-xl font-normal text-slate-950 mb-2">
               No blogs published yet.
             </h2>
@@ -112,7 +111,7 @@ export default async function BlogListingPage() {
 
             {sortedBlogs.map((blog: any) => (
               <SmartLink href={`/blog/${blog.slug}`} key={blog.id} className="block group">
-                <Card className="hover:-translate-y-2 hover:shadow-xl border border-slate-200 transition-all duration-300 flex flex-col overflow-hidden rounded-2xl h-full bg-white">
+                <Card className="hover:shadow-md border border-slate-200 transition-shadow flex flex-col overflow-hidden rounded-2xl h-full bg-white">
                   {blog.image_url && (
                     <div className="relative w-full h-44 overflow-hidden">
                       <Image
@@ -121,7 +120,7 @@ export default async function BlogListingPage() {
                         fill
                         loading="lazy"
                         decoding="async"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover"
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
                     </div>

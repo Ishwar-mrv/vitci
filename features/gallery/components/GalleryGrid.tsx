@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 
 type GalleryImage = {
@@ -13,6 +13,20 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
 
   const currentImage = currentIndex !== null ? images[currentIndex] : null;
+
+  const next = useCallback(() => {
+    if (currentIndex === null) return;
+    setCurrentIndex((prev) =>
+      prev !== null ? (prev + 1) % images.length : 0
+    );
+  }, [currentIndex, images.length]);
+
+  const prev = useCallback(() => {
+    if (currentIndex === null) return;
+    setCurrentIndex((prev) =>
+      prev !== null ? (prev - 1 + images.length) % images.length : 0
+    );
+  }, [currentIndex, images.length]);
 
   // 🔐 ESC key + Scroll Lock
   useEffect(() => {
@@ -32,23 +46,7 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
         window.removeEventListener("keydown", handleKey);
       };
     }
-  }, [currentIndex]);
-
-  // ➡ Next
-  const next = () => {
-    if (currentIndex === null) return;
-    setCurrentIndex((prev) =>
-      prev !== null ? (prev + 1) % images.length : 0
-    );
-  };
-
-  // ⬅ Prev
-  const prev = () => {
-    if (currentIndex === null) return;
-    setCurrentIndex((prev) =>
-      prev !== null ? (prev - 1 + images.length) % images.length : 0
-    );
-  };
+  }, [currentIndex, next, prev]);
 
   return (
     <>
@@ -63,7 +61,7 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
           {/* ❌ Close Button */}
           <button
             onClick={() => setCurrentIndex(null)}
-            className="absolute top-6 right-6 p-3 text-white/70 bg-white/10 hover:bg-white/20 hover:text-white rounded-full transition-all duration-300 z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 text-white/80 bg-white/10 hover:bg-white/20 hover:text-white rounded-lg transition-colors z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             aria-label="Close lightbox"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" x2="6" y1="6" y2="18" /><line x1="6" x2="18" y1="6" y2="18" /></svg>
@@ -75,10 +73,10 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
               e.stopPropagation();
               prev();
             }}
-            className="absolute left-4 sm:left-8 p-3 text-white/70 bg-white/5 hover:bg-white/20 hover:text-white rounded-full transition-all duration-300 z-50 hover:-translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+            className="absolute left-2 sm:left-8 p-2 text-white/80 bg-white/10 hover:bg-white/20 hover:text-white rounded-lg transition-colors z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             aria-label="Previous image"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
           </button>
 
           {/* ➡ Next Button */}
@@ -87,15 +85,15 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
               e.stopPropagation();
               next();
             }}
-            className="absolute right-4 sm:right-8 p-3 text-white/70 bg-white/5 hover:bg-white/20 hover:text-white rounded-full transition-all duration-300 z-50 hover:translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+            className="absolute right-2 sm:right-8 p-2 text-white/80 bg-white/10 hover:bg-white/20 hover:text-white rounded-lg transition-colors z-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
             aria-label="Next image"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
           </button>
 
           {/* 🖼 Image Container */}
           <div
-            className="relative w-full max-w-6xl h-[75vh] flex items-center justify-center animate-in zoom-in-95 duration-300"
+            className="relative w-full max-w-6xl h-[62vh] sm:h-[75vh] flex items-center justify-center animate-in zoom-in-95 duration-300"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
@@ -153,7 +151,7 @@ export default function GalleryGrid({ images }: { images: GalleryImage[] }) {
                 height={800} // Set a higher relative height for Next.js to determine aspect ratio correctly in Masonry
                 loading="lazy"
                 decoding="async"
-                className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                className="w-full h-auto object-cover"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               />
 

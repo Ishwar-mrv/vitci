@@ -136,13 +136,8 @@ export default async function BlogPostPage(
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {/* Premium Hero Section (Clean Light Theme) */}
-      <section className="relative overflow-hidden bg-white border-b border-slate-200 py-20 lg:py-24">
-        {/* Subtle Background Elements */}
-        <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-blue-100/80 to-white pointer-events-none" />
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-300/80 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-32 -left-24 w-72 h-72 bg-indigo-300/80 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative max-w-4xl mx-auto text-center px-6">
+      <section className="relative overflow-hidden bg-white border-b border-slate-200 py-12 sm:py-16 lg:py-20">
+        <div className="relative max-w-4xl mx-auto text-center px-4 sm:px-6">
           {/* Back Button */}
           <div className="flex justify-start mb-8 -mt-6">
             <Link
@@ -155,7 +150,7 @@ export default async function BlogPostPage(
           </div>
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-normal mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-700" />
             {blog.published_at || blog.created_at
               ? new Date(blog.published_at || blog.created_at).toLocaleDateString('en-IN', {
                 day: 'numeric',
@@ -179,8 +174,8 @@ export default async function BlogPostPage(
 
       {/* Main Image */}
       {blog.image_url && (
-        <div className="max-w-4xl mx-auto px-6 -mt-8 md:-mt-12 relative z-10">
-          <div className="relative w-full aspect-[2/1] rounded-[2rem] overflow-hidden shadow-lg border border-slate-200/40">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 -mt-6 md:-mt-10 relative z-10">
+          <div className="relative w-full aspect-[2/1] rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border border-slate-200">
             <Image
               src={blog.image_url}
               alt={blog.title}
@@ -194,7 +189,7 @@ export default async function BlogPostPage(
       )}
 
       {/* Content */}
-      <section className="max-w-3xl mx-auto px-6 mt-16 font-normal">
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 mt-12 sm:mt-16 font-normal">
         <BlogActions blogSlug={slug} initialLikes={initialLikes} blogTitle={blog.title} />
 
         <div
@@ -235,7 +230,7 @@ export default async function BlogPostPage(
               <Link
                 href={`/blog/${item.slug}`}
                 key={item.id}
-                className="bg-white border border-slate-200/60 rounded-2xl overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.01)] hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col group"
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col group"
               >
                 {item.image_url && (
                   <div className="relative w-full h-44 overflow-hidden bg-slate-100">
@@ -243,7 +238,7 @@ export default async function BlogPostPage(
                       src={item.image_url}
                       alt={item.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>

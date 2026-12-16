@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { buildBreadcrumbJsonLd, buildSocialMetadata, ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 import {
@@ -12,6 +13,7 @@ import {
   PhoneCall,
   Globe,
   Target,
+  UserRound,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -144,12 +146,13 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {/* 1. Hero Section */}
-      <section className="bg-white border-b border-slate-200/80 pt-28 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto space-y-3">
+          <p className="text-sm font-medium text-blue-700">About the institute</p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-normal text-slate-950 tracking-tight leading-tight">
             About Vision IT Computer Institute
           </h1>
-          <p className="text-slate-950 text-base sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="text-slate-700 text-base sm:text-lg max-w-3xl font-normal leading-relaxed">
             Running since 2026 as an authorized franchise branch of Drishti Computer Education (Branch Code: DCE/25/041) in Pratappur, Surajpur (C.G.).
           </p>
         </div>
@@ -157,69 +160,84 @@ export default function AboutPage() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         {/* 2. Our Story */}
-        <section className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
-          <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Our Story</span>
-          <h2 className="text-2xl sm:text-3xl font-normal text-slate-950 tracking-tight">
-            Bringing Practical Computer Education to Local Students
-          </h2>
-          <div className="space-y-4 text-slate-950 text-sm sm:text-base leading-relaxed font-normal">
-            <p>
-              Vision IT Computer Institute started in 2026 in Pratappur, Surajpur (Chhattisgarh). We are an authorized franchise partner of Drishti Computer Education (Branch Code: DCE/25/041).
-            </p>
-            <p>
-              Our goal is simple: to help students from Pratappur and nearby areas build essential digital and computer skills with easy explanations in Hindi, 70% practical lab practice, and transparent fees.
-            </p>
+        <section className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid-cols-2">
+          <div className="relative aspect-4/3 bg-slate-100 md:aspect-auto md:min-h-[360px]">
+            <Image
+              src="/gallery/vision-it-pratappur-lab-2.jpg"
+              alt="Students together in a classroom at Vision IT"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-10">
+            <p className="mb-3 text-sm font-medium text-blue-700">Our story</p>
+            <h2 className="mb-4 text-2xl font-normal text-slate-950 sm:text-3xl">
+              Practical computer education in Pratappur
+            </h2>
+            <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-normal">
+              <p>
+                Vision IT Computer Institute started in 2026 in Pratappur,
+                Surajpur (Chhattisgarh). We are an authorized franchise partner
+                of Drishti Computer Education (Branch Code: DCE/25/041).
+              </p>
+              <p>
+                We help students from Pratappur and nearby areas build computer
+                skills with Hindi explanations, 70% practical lab training, and
+                transparent fees.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* 3. Our Mission */}
-        <section className="bg-blue-600 text-white p-6 sm:p-10 rounded-3xl shadow-sm space-y-3">
-          <span className="text-[11px] font-normal uppercase tracking-wider text-blue-100">Our Mission</span>
-          <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-white">
+        <section className="border-l-4 border-blue-700 bg-white p-6 sm:p-10 space-y-3">
+          <p className="text-sm font-medium text-blue-700">Our mission</p>
+          <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-slate-950">
             Simple, Affordable, and Practical Learning
           </h2>
-          <p className="text-white text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
+          <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
             To make computer learning simple and affordable so that local students can gain real computer skills and build a solid foundation right in their own town.
           </p>
         </section>
 
         {/* 4. Our Vision & Goal */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                 <Globe className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Our Vision</span>
+              <span className="text-sm font-medium text-blue-700">Our vision</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-normal text-slate-950 tracking-tight">
-              Global-Standard Digital Education for Every Student
+              Computer skills for local students
             </h2>
             <p className="text-slate-950 text-sm sm:text-base leading-relaxed font-normal">
-              To bring global-standard computer education, modern digital workflows, and future-ready technology skills to Pratappur and nearby communities—empowering local students to meet international digital standards and compete confidently anywhere in the world.
+              To make computer education accessible in Pratappur and nearby communities through Hindi-medium teaching and practical lab sessions.
             </p>
           </div>
 
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                 <Target className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Our Goal</span>
+              <span className="text-sm font-medium text-blue-700">Our goal</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-normal text-slate-950 tracking-tight">
-              Practical Mastery & Career Readiness
+              Build skills through practice
             </h2>
             <p className="text-slate-950 text-sm sm:text-base leading-relaxed font-normal">
-              To build real-world computer proficiency through 70% practical lab training, clear Hindi-medium instruction, digital learning via Vision Learn, and structured online and offline assessments—helping every learner grow with confidence, resume readiness, and strong foundational skills.
+              Give learners regular lab practice, access to Vision Learn study materials, and online and offline assessments that track course progress.
             </p>
           </div>
         </section>
 
         {/* 4. How We Teach */}
-        <section className="cv-auto bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+        <section className="cv-auto bg-white p-6 sm:p-10 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
           <div className="space-y-1">
-            <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Our Approach</span>
+            <span className="text-sm font-medium text-blue-700">Our approach</span>
             <h2 className="text-2xl sm:text-3xl font-normal text-slate-950 tracking-tight">
               How We Teach
             </h2>
@@ -238,34 +256,69 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 5. Director Profile */}
-        <section className="cv-auto bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-            <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-slate-200 shadow-sm shrink-0 bg-slate-100">
-              <Image
-                src="https://res.cloudinary.com/ddiooxxks/image/upload/v1777769651/ishwar_cdiam4.jpg"
-                alt="Ishwar Singh, Director"
-                fill
-                loading="lazy"
-                decoding="async"
-                className="object-cover"
-              />
-            </div>
-            <div className="space-y-2 text-center sm:text-left">
-              <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Institute Leadership</span>
-              <h2 className="text-xl sm:text-2xl font-normal text-slate-950">Ishwar Singh</h2>
-              <p className="text-xs sm:text-sm font-normal text-slate-700">Director, Vision IT Computer Institute</p>
-              <p className="text-xs sm:text-sm text-slate-950 leading-relaxed pt-2 font-normal">
-                4+ years of professional experience in Teaching and IT. Dedicated to guiding students in Pratappur with personalized attention and hands-on computer lab training.
-              </p>
-            </div>
+        {/* 5. Faculty */}
+        <section id="faculty" className="cv-auto scroll-mt-28 bg-white p-6 sm:p-10 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
+          <div className="space-y-1">
+            <span className="text-sm font-medium text-blue-700">Our team</span>
+            <h2 className="text-2xl sm:text-3xl font-normal text-slate-950 tracking-tight">
+              Faculty
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <Link href="/faculty/ishwar-singh" className="group p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-200 hover:shadow-md transition-colors">
+              <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border border-slate-200 shadow-sm bg-slate-100">
+                <Image
+                  src="https://res.cloudinary.com/ddiooxxks/image/upload/v1777769651/ishwar_cdiam4.jpg"
+                  alt="Ishwar Singh, Director"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                  loading="lazy"
+                  decoding="async"
+                  className="object-cover"
+                />
+              </div>
+              <div className="pt-3 text-center space-y-1">
+                <h3 className="text-base sm:text-lg font-normal text-slate-950 group-hover:text-blue-700 transition-colors">Ishwar Singh</h3>
+                <p className="text-xs sm:text-sm font-normal text-blue-700">Director</p>
+              </div>
+            </Link>
+
+            <Link href="/faculty/sunita" className="group p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-200 hover:shadow-md transition-colors">
+              <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                <Image
+                  src="/faculty/sunita.jpg"
+                  alt="Sunita, Faculty Member"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                  loading="lazy"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="pt-3 text-center space-y-1">
+                <h3 className="text-base sm:text-lg font-normal text-slate-950 group-hover:text-blue-700 transition-colors">Sunita</h3>
+                <p className="text-xs sm:text-sm font-normal text-blue-700">Faculty Member</p>
+              </div>
+            </Link>
+
+            <Link href="/faculty/geeta" className="group p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-200 hover:shadow-md transition-colors">
+              <div className="aspect-4/5 w-full rounded-xl border border-blue-100 bg-blue-50 text-blue-700 shadow-sm flex items-center justify-center">
+                <UserRound className="w-20 h-20" aria-hidden="true" />
+              </div>
+              <div className="pt-3 text-center space-y-1">
+                <h3 className="text-base sm:text-lg font-normal text-slate-950 group-hover:text-blue-700 transition-colors">
+                  Geeta
+                </h3>
+                <p className="text-xs sm:text-sm font-normal text-blue-700">Faculty Member</p>
+              </div>
+            </Link>
           </div>
         </section>
 
         {/* 6. Facilities */}
-        <section className="cv-auto bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+        <section className="cv-auto bg-white p-6 sm:p-10 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
           <div className="space-y-1">
-            <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Infrastructure</span>
+            <span className="text-sm font-medium text-blue-700">Facilities</span>
             <h2 className="text-2xl sm:text-3xl font-normal text-slate-950 tracking-tight">
               Institute Facilities
             </h2>
@@ -305,13 +358,13 @@ export default function AboutPage() {
         </div>
 
         {/* 8. Frequently Asked Questions */}
-        <section className="cv-auto bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+        <section className="cv-auto bg-white p-6 sm:p-10 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
               <HelpCircle className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] font-normal uppercase tracking-wider text-blue-700">Questions & Answers</span>
+              <span className="text-sm font-medium text-blue-700">Questions and answers</span>
               <h2 className="text-xl sm:text-2xl font-normal text-slate-950 tracking-tight">
                 Frequently Asked Questions
               </h2>
@@ -323,7 +376,7 @@ export default function AboutPage() {
               <details key={idx} className="group bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
                 <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none select-none font-normal text-slate-950 text-sm sm:text-base hover:bg-blue-50/50 transition-colors">
                   <span className="pr-4">{q}</span>
-                  <span className="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-blue-600 flex-shrink-0 ml-2 group-open:rotate-45 transition-transform duration-300 text-base font-light">+</span>
+                  <span className="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-blue-600 shrink-0 ml-2 group-open:rotate-45 transition-transform duration-300 text-base font-light">+</span>
                 </summary>
                 <div className="px-5 pb-4 pt-2 text-slate-950 font-normal text-xs sm:text-sm leading-relaxed border-t border-slate-200/60 bg-white">
                   {a}
@@ -345,13 +398,13 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <SmartLink
               href="/courses"
-              className="px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-normal text-sm rounded-full shadow-sm transition-all"
+              className="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-medium text-sm rounded-xl transition-colors"
             >
               Explore Courses
             </SmartLink>
             <SmartLink
               href="/contact"
-              className="px-8 py-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-950 font-normal text-sm rounded-full transition-all"
+              className="px-6 py-3 bg-white border border-slate-300 hover:bg-slate-50 text-slate-950 font-medium text-sm rounded-xl transition-colors"
             >
               Contact Institute
             </SmartLink>

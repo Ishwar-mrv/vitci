@@ -33,9 +33,7 @@ export default function RefundPage() {
   return (
     <main className="min-h-screen bg-slate-50 relative selection:bg-blue-100 selection:text-blue-900">
       {/* Decorative Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:32px_32px] opacity-30 [mask-image:linear-gradient(to_bottom,white,transparent_80%)]" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-28 md:pt-32 pb-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-28 pb-20 md:pb-32">
         {/* Header */}
         <div className="max-w-3xl mb-12">
           <Link
@@ -47,7 +45,7 @@ export default function RefundPage() {
             </svg>
             Back to Home
           </Link>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal text-slate-950 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-normal text-slate-950 tracking-tight">
             Refund & Cancellation Policy
           </h1>
           <div className="mt-6 flex items-center gap-3 text-slate-800">
@@ -56,11 +54,11 @@ export default function RefundPage() {
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-24">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
           {/* Sticky Sidebar Navigation */}
           <aside className="hidden lg:block w-64 shrink-0">
             <div className="sticky top-20">
-              <h3 className="text-xs font-normal uppercase tracking-wider text-slate-700 mb-6">
+              <h3 className="text-sm font-medium text-slate-700 mb-4">
                 On this page
               </h3>
               <nav className="flex flex-col gap-3 border-l-2 border-slate-200">
@@ -68,7 +66,7 @@ export default function RefundPage() {
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="pl-4 text-sm font-normal text-slate-800 hover:text-blue-600 hover:border-blue-600 border-l-2 -ml-[2px] border-transparent transition-all"
+                    className="pl-4 text-sm font-normal text-slate-800 hover:text-blue-700 hover:border-blue-700 border-l-2 -ml-[2px] border-transparent transition-colors"
                   >
                     {section.title}
                   </a>
@@ -78,9 +76,9 @@ export default function RefundPage() {
           </aside>
 
           {/* Main Content Card */}
-          <div className="flex-1 bg-white border border-slate-200 rounded-3xl p-8 md:p-12 lg:p-16 shadow-sm">
+          <div className="flex-1 min-w-0 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 lg:p-12 shadow-sm">
             <div className="prose prose-slate prose-lg max-w-none text-slate-950 prose-headings:font-normal prose-headings:text-slate-950 prose-a:text-blue-600 hover:prose-a:text-blue-500 prose-li:marker:text-blue-500 font-normal">
-              <p className="text-xl leading-relaxed mb-10 text-slate-950 font-normal">
+              <p className="text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 text-slate-950 font-normal">
                 At Vision IT Computer Institute, we strive to provide high-quality education and training programs. We understand that plans can change, and we want to ensure a fair and transparent process for fee refunds, course cancellations, and withdrawals.
               </p>
 

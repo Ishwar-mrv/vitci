@@ -61,7 +61,7 @@ export default async function AdmissionsPage({
   ]);
 
   return (
-    <main className="w-full bg-[#f8fafc] min-h-screen py-16 px-4 flex flex-col justify-center items-center font-sans">
+    <main className="w-full bg-slate-50 min-h-screen py-10 sm:py-16 px-4 flex flex-col justify-center items-center font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -71,7 +71,7 @@ export default async function AdmissionsPage({
         <BackButton />
       </div>
 
-      <div className="w-full max-w-2xl bg-white rounded-2xl border border-slate-200/60 shadow-[0_4px_24px_rgba(0,0,0,0.02)] overflow-hidden">
+      <div className="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <Suspense fallback={<FormSkeleton />}>
           <AdmissionFormClientWrapper
             courses={availableCourses || []}

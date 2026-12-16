@@ -159,64 +159,57 @@ export default async function Home() {
       />
 
       {/* 1. Hero Section */}
-      <section className="relative bg-white text-slate-900 rounded-b-[2rem] md:rounded-b-[3rem] lg:rounded-b-[5rem] overflow-hidden pt-28 md:pt-36 pb-20 md:pb-28 px-4 sm:px-6 lg:px-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border-b border-slate-100">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080801a_1px,transparent_1px),linear-gradient(to_bottom,#8080801a_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="absolute top-0 left-0 right-0 h-[500px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-100/60 via-white to-white pointer-events-none"></div>
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-400/30 rounded-full blur-[80px] pointer-events-none"></div>
-        <div className="absolute top-48 -left-24 w-72 h-72 bg-indigo-400/30 rounded-full blur-[80px] pointer-events-none"></div>
+      <section className="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="max-w-xl">
+            <p className="mb-4 text-sm font-medium text-blue-700">
+              Local computer training · Pratappur, Surajpur
+            </p>
+            <h1 className="mb-5 text-3xl font-semibold leading-tight text-slate-950 sm:text-4xl md:text-4xl xl:text-5xl">
+              Computer Institute in Pratappur, Surajpur
+            </h1>
+            <p className="mb-7 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
+              Learn BCC, DCA, ADCA, PGDCA, Tally Prime with GST, and School
+              Tuition through offline classes, Hindi instruction, and 70%
+              practical lab training.
+            </p>
 
-        <div className="container mx-auto max-w-4xl text-center relative z-10">
-          {/* H1 Headline */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-slate-950 tracking-tight leading-tight mb-6">
-            Computer Institute in <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Pratappur, Surajpur</span>
-          </h1>
+            <div className="flex flex-wrap items-center gap-3">
+              <SmartLink
+                href="/inquiry"
+                className="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              >
+                Apply Now
+              </SmartLink>
+              <a
+                href="tel:+918103170595"
+                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              >
+                Call 8103170595
+              </a>
+            </div>
 
-          {/* Subheading */}
-          <p className="text-slate-950 text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-normal leading-relaxed mb-8">
-            Learn computers in our offline lab: BCC, DCA, ADCA, PGDCA, Tally Prime with GST, and School Tuition. 70% practical training, taught in Hindi.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-12">
-            <SmartLink
-              href="/inquiry"
-              className="px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-normal text-sm sm:text-base rounded-full shadow-lg shadow-blue-500/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
-            >
-              Apply Now
-            </SmartLink>
-            <a
-              href="tel:+918103170595"
-              className="px-7 py-3.5 bg-slate-950 hover:bg-black text-white font-normal text-sm sm:text-base rounded-full shadow-md hover:-translate-y-0.5 transition-all duration-300"
-            >
-              Call 8103170595
-            </a>
-            <a
-              href="https://wa.me/918103170595"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-7 py-3.5 bg-white border border-slate-300 hover:border-emerald-500 hover:bg-emerald-50 text-slate-950 hover:text-emerald-700 font-normal text-sm sm:text-base rounded-full shadow-sm hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2"
-            >
-              WhatsApp
-            </a>
-          </div>
-
-          {/* Trust Strip */}
-          <div className="pt-6 border-t border-slate-200/70 max-w-3xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs sm:text-sm font-normal text-slate-950">
-              <div className="flex items-center justify-center gap-1.5 py-1">
-                <span className="text-blue-600">✓</span> Since 2026
-              </div>
-              <div className="flex items-center justify-center gap-1.5 py-1">
-                <span className="text-blue-600">✓</span> Offline classroom & lab
-              </div>
-              <div className="flex items-center justify-center gap-1.5 py-1">
-                <span className="text-blue-600">✓</span> 70% practical
-              </div>
-              <div className="flex items-center justify-center gap-1.5 py-1">
-                <span className="text-blue-600">✓</span> Installment option
-              </div>
+            <div className="mt-8 grid max-w-lg grid-cols-2 gap-x-6 gap-y-3 border-t border-slate-200 pt-5 text-sm text-slate-700">
+              <p><span className="font-medium text-blue-700">70%</span> practical lab training</p>
+              <p>Hindi-medium instruction</p>
+              <p>Offline classroom and lab</p>
+              <p>Installment options</p>
             </div>
           </div>
+
+          <figure className="relative aspect-4/3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+            <Image
+              src="/gallery/vision-it-pratappur-lab-1.jpg"
+              alt="Students practicing computer skills in the Vision IT computer lab"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <figcaption className="absolute bottom-4 left-4 rounded-lg bg-white/95 px-3 py-2 text-xs text-slate-700 shadow-sm">
+              Computer lab practice · Pratappur
+            </figcaption>
+          </figure>
         </div>
       </section>
 

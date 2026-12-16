@@ -31,17 +31,7 @@ export default function Footer() {
   if (hideNav) return null;
 
   return (
-    <footer className="relative bg-white text-slate-950 py-16 mt-auto border-t border-slate-200 shadow-[0_-8px_30px_rgb(0,0,0,0.01)] overflow-hidden z-10">
-      {/* 🌟 Glossy Top Highlight */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent opacity-60" />
-
-      {/* 🌟 Subtle Background Glow Effects */}
-      <div className="absolute top-0 left-1/4 w-80 h-80 bg-blue-50/60 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-indigo-50/60 rounded-full blur-[100px] pointer-events-none" />
-
-      {/* Subtle grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_0.5px,transparent_0.5px),linear-gradient(to_bottom,#f1f5f9_0.5px,transparent_0.5px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] opacity-60 pointer-events-none" />
-
+    <footer className="relative bg-white text-slate-950 py-12 md:py-16 mt-auto border-t border-slate-200 z-10">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-2 md:grid-cols-12 gap-6 lg:gap-12">
           {/* Column 1: Logo & Description (Wide) */}
@@ -49,7 +39,7 @@ export default function Footer() {
             <div>
               <SmartLink
                 href="/"
-                className="flex items-center gap-3 transition-transform hover:scale-[1.01] active:scale-[0.99] w-fit"
+                className="flex items-center gap-3 w-fit"
               >
                 <div className="relative p-1.5 bg-white rounded-xl border border-slate-100 shadow-sm">
                   <Image
@@ -117,7 +107,7 @@ export default function Footer() {
 
           {/* Column 2: Popular Courses */}
           <div className="col-span-1 md:col-span-4 lg:col-span-3">
-            <p className="text-[11px] font-normal text-slate-950 uppercase tracking-widest mb-5">Courses</p>
+            <p className="text-sm font-medium text-slate-900 mb-4">Courses</p>
             <ul className="space-y-3">
               <FooterLink href="/courses/bcc">Basic Computer Course (BCC)</FooterLink>
               <FooterLink href="/courses/dca">Diploma in Computer Applications (DCA)</FooterLink>
@@ -132,7 +122,7 @@ export default function Footer() {
 
           {/* Column 3: Quick Links */}
           <div className="col-span-1 md:col-span-4 lg:col-span-2">
-            <p className="text-[11px] font-normal text-slate-950 uppercase tracking-widest mb-5">Quick Links</p>
+            <p className="text-sm font-medium text-slate-900 mb-4">Quick Links</p>
             <ul className="space-y-3">
               <FooterLink href="/about">About Us</FooterLink>
               <FooterLink href="/gallery">Institute Gallery</FooterLink>
@@ -146,7 +136,7 @@ export default function Footer() {
 
           {/* Column 4: Contact & Timings */}
           <div className="col-span-2 md:col-span-4 lg:col-span-3">
-            <p className="text-[11px] font-normal text-slate-950 uppercase tracking-widest mb-5">Contact Us</p>
+            <p className="text-sm font-medium text-slate-900 mb-4">Contact Us</p>
             <ul className="space-y-4 text-xs font-normal text-slate-950">
               <li className="flex items-start gap-3 group">
                 <div className="mt-0.5 p-1.5 rounded-lg bg-blue-50 border border-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-sm shrink-0">
@@ -155,7 +145,7 @@ export default function Footer() {
                   </svg>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-slate-700 font-normal uppercase tracking-wider mb-1">Email</span>
+                  <span className="text-xs text-slate-600 font-medium mb-1">Email</span>
                   <a href={`mailto:${contact.email}`} className="inline-block py-0.5 text-slate-950 group-hover:text-blue-700 transition-colors break-all leading-relaxed font-normal">{contact.email}</a>
                 </div>
               </li>
@@ -167,7 +157,7 @@ export default function Footer() {
                   </svg>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-slate-700 font-normal uppercase tracking-wider mb-1">Phone</span>
+                  <span className="text-xs text-slate-600 font-medium mb-1">Phone</span>
                   <div className="flex flex-col gap-1.5">
                     {contact.phones.map((p, idx) => (
                       <a
@@ -189,7 +179,7 @@ export default function Footer() {
                   </svg>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-slate-700 font-normal uppercase tracking-wider">Hours</span>
+                  <span className="text-xs text-slate-600 font-medium">Hours</span>
                   <span className="text-slate-950 leading-relaxed font-normal">{contact.timing}</span>
                 </div>
               </li>
@@ -201,7 +191,7 @@ export default function Footer() {
                   </svg>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-slate-700 font-normal uppercase tracking-wider">Address</span>
+                  <span className="text-xs text-slate-600 font-medium">Address</span>
                   <span className="text-slate-950 leading-relaxed font-normal">{contact.address}</span>
                 </div>
               </li>
@@ -215,7 +205,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Vision IT Computer Institute. All rights reserved.
           </p>
 
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             <SmartLink href="/privacy" className="hover:text-blue-700 transition-colors duration-300">
               Privacy Policy
             </SmartLink>
@@ -248,14 +238,9 @@ function FooterLink({ href, children, className, target, rel }: FooterLinkProps)
         href={href}
         target={target}
         rel={rel}
-        className={`group inline-flex items-center text-xs font-normal text-slate-950 hover:text-blue-700 transition-all duration-300 ${className || ""}`}
+        className={`group inline-flex items-center text-xs font-normal text-slate-950 hover:text-blue-700 transition-colors ${className || ""}`}
       >
-        <span className="w-0 overflow-hidden text-blue-500 group-hover:w-3 transition-all duration-300 ease-out">
-          ›
-        </span>
-        <span className="group-hover:translate-x-1 transition-transform duration-300 ease-out">
-          {children}
-        </span>
+        {children}
       </SmartLink>
     </li>
   );
